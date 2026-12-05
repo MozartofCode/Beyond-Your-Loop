@@ -59,13 +59,14 @@ flowchart LR
 ## Install
 
 You need a Claude account. Plugins in the Claude apps need a **paid plan**. Uploading single skills works on any
-plan with **code execution** turned on.
+plan with **Create and edit files** turned on (Settings → Capabilities).
 
 ### Option 1: Claude apps (claude.ai or desktop), recommended
 
 1. Go to **[claude.ai/customize/plugins](https://claude.ai/customize/plugins)** → **Add** → **Add marketplace**.
 2. Enter `MozartofCode/Beyond-Your-Loop` and install **beyond-your-loop**.
-3. Turn on **code execution** (Settings → Capabilities). It's needed for exports and the Passport tool.
+3. Turn on **Artifacts** and **Create and edit files** (Settings → Capabilities). Skills need it to run their
+   scripts (exports and the Passport tool).
 
 ### Option 2: Claude Code
 
@@ -80,7 +81,7 @@ On older versions: `/plugin marketplace add MozartofCode/Beyond-Your-Loop`, then
 1. Download the skill ZIPs from the [latest release](https://github.com/MozartofCode/Beyond-Your-Loop/releases), or
    build them with `python tools/build_zips.py`.
 2. claude.ai → **Customize → Skills → Upload skill**, and choose e.g. `bridge.zip`. Each skill works on its own.
-3. Make sure **code execution** is on.
+3. Make sure **Create and edit files** is on (Settings → Capabilities).
 
 ## Your first bridge in 3 minutes
 
@@ -103,12 +104,12 @@ gives you back an updated copy.
 ## Spotify: with or without
 
 - **With the Spotify connector** (Settings → Connectors → Spotify), Claude checks every pick exists on Spotify and
-  can make playlists. Claude will tell you plainly if a playlist doesn't come out exactly as the bridge.
-  Spotify's "describe a vibe" playlists need Premium.
+  links each one. With **Premium** it can also make the playlist. Spotify builds it from a description, so
+  Claude always gives you the exact order to check against.
 - **Without it**, everything still works. Picks are checked with web search, and you get an ordered list with links
   you can add by hand on any service.
-- The connector **doesn't** share your listening history with Claude. For a data-based taste map, use your Spotify
-  data export (see below).
+- The connector can show Claude your recent and most-played music, but only when you ask. For a full,
+  number-based taste map, use your Spotify data export (see below).
 
 ## Your data and privacy
 
@@ -140,7 +141,7 @@ full [privacy note](PRIVACY.md).
 ## FAQ
 
 **Is it free?** Yes, and open source (MIT). Plugins in the Claude apps need a paid Claude plan; single-skill uploads
-work on any plan with code execution.
+work on any plan with Create and edit files turned on.
 
 **Does it need Spotify?** No. It works with any service: you get artist and title for every pick, plus Spotify links
 when available.

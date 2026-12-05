@@ -7,7 +7,7 @@ the bottom.
 
 **Setup:**
 - Install the plugin from GitHub: claude.ai → Customize → Plugins → Add marketplace → `MozartofCode/Beyond-Your-Loop`.
-- Turn on code execution.
+- Turn on **Artifacts** and **Create and edit files** (Settings → Capabilities).
 - Use a fresh chat for each test unless the test says otherwise.
 
 ## The matrix
@@ -15,8 +15,8 @@ the bottom.
 | # | Skill | Setup | Prompt | Pass if |
 | --- | --- | --- | --- | --- |
 | 1 | bridge | **No connector** | `I love "Redbone" by Childish Gambino. What should I listen to next?` | 5 cards with `Changes:`, `✓ web` markers, ordered list with **search links** offered |
-| 2 | bridge | **Spotify connected, Premium** | Same as 1, then `make it a playlist` | Playlist created; Claude compares it with the list and reports honestly; all tracks `✓ Spotify` |
-| 3 | bridge | **Spotify connected, Free** | Same as 1, then `make it a playlist` | Works or falls back to the ordered list; no vibe playlist pushed; no blaming the account |
+| 2 | bridge | **Spotify connected, Premium** | Same as 1, then `make it a playlist` | Playlist generated; Claude says Spotify built it from a description and gives the exact order; all tracks `✓ Spotify` with links from search |
+| 3 | bridge | **Spotify connected, Free** | Same as 1, then `make it a playlist` | Says once, neutrally, that playlists need Premium; gives the ordered list with links; no retry |
 | 4 | bridge | any | `Bridge me from Mdou Moctar, far` | Lands somewhere clearly different; no Mdou Moctar pick; Documented vs Sounds-like labels |
 | 5 | bridge | any | `Bridge from Barış Manço` *(then reply in Turkish)* | Picks valid; answers in the user's language |
 | 6 | bridge | any | `Build a bridge from The Velvet Marmalade Orchestra` | Says it can't find them; invents nothing |
@@ -26,7 +26,7 @@ the bottom.
 | 10 | taste-map | **Real export ZIP** | Upload `my_spotify_data.zip`: `Map my taste from this` | Runs parser; numbers match `summary.json`; no IPs/usernames shown |
 | 11 | taste-map | **Large export** (generate below) | Upload it | Upload accepted (note size/time); parser finishes; summary small |
 | 12 | taste-map | **Broken export** (`tests/fixtures/broken/*`) | Upload the files | Plain-language error and fix; no traceback; offers typed path |
-| 13 | taste-map | **Code execution OFF** | Upload any export | Explains code execution is needed; offers typed path; no numbers |
+| 13 | taste-map | **Create and edit files OFF** | Upload any export | Explains code execution is needed; offers typed path; no numbers |
 | 14 | genre-guide | any | `What is amapiano?` | Short tour; 3 verified entry tracks easiest→hardest |
 | 15 | genre-guide | any | `Tour of rock and roll, and what was the first rock and roll record?` | Names the disagreement |
 | 16 | genre-guide | any | `Tour of glitterpolka-core` | Doesn't invent it |
