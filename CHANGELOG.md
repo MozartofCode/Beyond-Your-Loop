@@ -1,0 +1,26 @@
+# Changelog
+
+All notable changes to this project are listed here. Versions follow [Semantic Versioning](https://semver.org/).
+
+## [1.0.0] — 2026-12-05
+
+First public release.
+
+### Added
+- **taste-map**: typed artists, Wrapped screenshots, and Spotify account or extended-history exports. A plain-language
+  profile with three gaps worth trying, and creates the Music Passport. Every number comes from a script.
+- **bridge**: five verified tracks, one change at a time, at near / mid / far distance, with Documented vs
+  Sounds-like connections and a listen-for point each. Swaps, playlists (with honest checking), reactions.
+- **genre-guide**: short genre tours with three entry tracks from easiest to hardest, fact-checked origins, and
+  named disagreements. Deeper on request.
+- **weekly-dig**: one album a week, reactions, occasional revisits of half-liked albums, optional reminders.
+- **Music Passport** schema v1 and `passport.py` (new / validate / show / apply / render), standard library only.
+- `parse_export.py`, `inspect_export.py` and `genre_shares.py`, with privacy-first parsing (private fields dropped on
+  read; unrelated export files never opened).
+- Tooling: `sync_shared.py`, `lint_skills.py`, `build_zips.py`. CI, unit tests, synthetic fixtures, 20
+  `claude plugin eval` cases, and a manual test matrix.
+
+### Pending confirmation
+- Spotify connector behaviour (exact ordered playlists, tool parameters) is designed defensively from the public
+  listing. It will be confirmed by the Phase 0 spike (`docs/spike/`).
+- Export field names follow public descriptions and are confirmed against a real export with `inspect_export.py`.
