@@ -3,7 +3,7 @@ name: taste-map
 description: Maps someone's music taste from typed artists, Wrapped screenshots or a Spotify data export, explains it in plain words, and creates their Music Passport. Use to start or analyze taste.
 license: MIT
 metadata:
-  version: "0.4.0"
+  version: "1.0.0"
   passport_version: "1"
   plugin: beyond-your-loop
 ---

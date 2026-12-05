@@ -25,7 +25,7 @@ import sync_shared  # noqa: E402
 
 EXCLUDE_PARTS = {"__pycache__", ".DS_Store", ".pytest_cache"}
 FIXED_TIME = (2026, 1, 1, 0, 0, 0)
-PLUGIN_FILES = [".claude-plugin/plugin.json", "README.md", "LICENSE", "PRIVACY.md"]
+PLUGIN_FILES = [".claude-plugin/plugin.json", "assets/icon.png", "README.md", "LICENSE", "PRIVACY.md"]
 
 
 def _files(folder):

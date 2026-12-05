@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 360" role="img" aria-labelledby="title desc">
+  <title id="title">Beyond Your Loop</title>
+  <desc id="desc">A circular loop opens into five stepping stones that lead outward: one small change at a time.</desc>
+  <style>
+    .bg { fill: #FBF7F0; }
+    .ink { fill: #1F1B16; }
+    .muted { fill: #6B6157; }
+    .loop { stroke: #1F1B16; }
+    .path { stroke: #C9BBA8; }
+    .s1 { fill: #E8A23B; } .s2 { fill: #D9773A; } .s3 { fill: #C2503F; } .s4 { fill: #8C4A7A; } .s5 { fill: #3F6E8C; }
+    @media (prefers-color-scheme: dark) {
+      .bg { fill: #16130F; }
+      .ink { fill: #F4EEE4; }
+      .muted { fill: #B3A898; }
+      .loop { stroke: #F4EEE4; }
+      .path { stroke: #4A4239; }
+    }
+    text { font-family: ui-serif, Georgia, "Iowan Old Style", "Times New Roman", serif; }
+    .sans { font-family: ui-sans-serif, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; }
+  </style>
+  <rect class="bg" width="1200" height="360" rx="28"/>
+
+  <!-- the loop, open on the right -->
+  <path class="loop" d="M 236 118 A 72 72 0 1 0 236 242" fill="none" stroke-width="10" stroke-linecap="round"/>
+  <!-- the way out -->
+  <path class="path" d="M 250 180 C 290 180, 300 130, 330 136 S 380 210, 405 200 S 450 230, 480 218 S 530 140, 560 142"
+        fill="none" stroke-width="3" stroke-dasharray="2 10" stroke-linecap="round"/>
+  <circle class="s1" cx="252" cy="180" r="12"/>
+  <circle class="s2" cx="330" cy="138" r="14"/>
+  <circle class="s3" cx="405" cy="200" r="16"/>
+  <circle class="s4" cx="482" cy="218" r="18"/>
+  <circle class="s5" cx="562" cy="142" r="21"/>
+
+  <text class="ink" x="622" y="168" font-size="54" font-weight="600" letter-spacing="-0.5">Beyond Your Loop</text>
+  <text class="muted sans" x="624" y="214" font-size="22">Grow your music taste one small step at a time,</text>
+  <text class="muted sans" x="624" y="244" font-size="22">and understand what you're hearing.</text>
+</svg>

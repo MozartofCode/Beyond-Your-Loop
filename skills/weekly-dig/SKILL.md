@@ -3,7 +3,7 @@ name: weekly-dig
 description: One album a week picked from a Music Passport, with short context and 2 questions; next visit collects the reaction and picks the next. Use for a weekly album or "my dig".
 license: MIT
 metadata:
-  version: "0.4.0"
+  version: "1.0.0"
   passport_version: "1"
   plugin: beyond-your-loop
 ---
