@@ -52,6 +52,11 @@ def lint_skill(skill_dir, plugin_version):
     fm, err = frontmatter(text)
     if err:
         return [err]
+    end = text.find("\n---", 4)
+    for line in text[4:end].splitlines():
+        m = re.match(r"^\s*([\w-]+):\s+(.*)$", line)
+        if m and m.group(2) and m.group(2)[0] not in "\"'[{" and (": " in m.group(2) or " #" in m.group(2)):
+            problems.append("quote the value of '%s': it contains ': ' or ' #', which strict YAML parsers reject" % m.group(1))
     extra = set(fm) - ALLOWED_KEYS
     if extra:
         problems.append("frontmatter keys not accepted by claude.ai upload: %s" % ", ".join(sorted(extra)))

@@ -1,9 +1,9 @@
 ---
 name: genre-guide
-description: A short guided tour of any music genre: where it came from, key artists, 3 entry tracks from easiest to hardest, and what to listen for. Use when asked what a genre is or where to start.
+description: "A short guided tour of any music genre: where it came from, key artists, 3 entry tracks from easiest to hardest, and what to listen for. Use when asked what a genre is or where to start."
 license: MIT
 metadata:
-  version: "0.4.0"
+  version: "1.0.0"
   passport_version: "1"
   plugin: beyond-your-loop
 ---

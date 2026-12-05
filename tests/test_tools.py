@@ -86,6 +86,16 @@ class LintTest(unittest.TestCase):
             ))
             self.assertEqual(lint_skills.lint_skill(d, "1.0.0"), [])
 
+    def test_unquoted_colon_flagged(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            d = self.make_skill(Path(tmp), (
+                "name: demo\n"
+                "description: A tour of a genre: origins, artists and tracks. Use when asked about genres.\n"
+                "license: MIT\n"
+                "metadata:\n  version: \"1.0.0\"\n"
+            ))
+            self.assertTrue(any("quote the value" in p for p in lint_skills.lint_skill(d, "1.0.0")))
+
     def test_description_over_limit(self):
         with tempfile.TemporaryDirectory() as tmp:
             d = self.make_skill(Path(tmp), (
