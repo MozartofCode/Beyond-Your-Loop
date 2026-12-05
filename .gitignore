@@ -19,6 +19,7 @@ artist_labels.json
 
 # Synthetic test fixtures are safe to commit (see tests/fixtures/build_fixtures.py)
 !tests/fixtures/**
+!evals/*/resources/**
 
 # ── Build output ───────────────────────────────────────────────────
 dist/

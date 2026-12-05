@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: taste-map-export-zip
+context:
+  add_dirs: [resources]
