@@ -3,7 +3,7 @@ name: bridge
 description: Recommends 5 tracks stepping from a song or artist you like toward new music, one change at a time, with why and what to listen for. Use for "what should I listen to next".
 license: MIT
 metadata:
-  version: "0.3.0"
+  version: "0.4.0"
   passport_version: "1"
   plugin: beyond-your-loop
 ---
