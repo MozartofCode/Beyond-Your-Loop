@@ -25,7 +25,7 @@ playlist back to check it.
 
 Returned `url`s carry tracking parameters (`utm_source=anthropic…`). Show them exactly as returned.
 
-## Part B: playlists ✅ ran (2026-12-05) · order check ⏳ in the Spotify app
+## Part B: playlists ✅ (2026-12-05)
 
 - **B1 (exact order through a description):** `generate_playlist` with "Create a playlist called … with exactly these
   3 songs in this order and no other songs: 1. "Maria También" by Khruangbin, 2. "Goca Dünya" by Altin Gün,
@@ -33,6 +33,8 @@ Returned `url`s carry tracking parameters (`utm_source=anthropic…`). Show them
   (`entity_type: COLLECTION`, its own name "BYL Spike Exact Order" rather than the requested one, `url`, `uri`,
   `is_ai_playlist: true`, `can_edit_items: true`, a generated cover). **It does not return the tracks**, so whether
   it kept exactly those songs in that order can only be checked by opening it in the Spotify app.
+- **Checked in the Spotify app: exact match.** The 3 songs, in the requested order, nothing added. One 3-song test
+  doesn't prove longer lists always survive, so the reference list stays.
 - **The new playlist does not appear in Your Library**, and `search` ("my playlist BYL Spike Exact Order") didn't
   find it either. It opens fine from the returned link. Skills now tell people to open it from the link and offer
   `save_to_library` to add it.

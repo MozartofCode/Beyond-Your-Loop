@@ -82,8 +82,8 @@ Only when the person asks ("make it a playlist").
 1. Call `generate_playlist` with a prompt in their language that names every track in order. For example:
    `Create a playlist called "Beyond Your Loop: Redbone → Mdou Moctar" with exactly these 5 songs in this order:
    1. "I'd Rather Be with You" by Bootsy's Rubber Band, 2. … Do not add other songs.`
-2. **Be honest about the limits.** Spotify builds generated playlists itself, so it may add, drop or reorder songs,
-   and may give it its own name. The response is the playlist (`name`, `url`, `uri`) **without its tracks**, and
+2. **Be honest about the limits.** Spotify builds generated playlists itself. In testing it kept an exact 3-song list
+   in order, but that isn't guaranteed for every list, and it may give the playlist its own name. The response is the playlist (`name`, `url`, `uri`) **without its tracks**, and
    there's no tool to read it back. Show the link it returned and say:
    *"Spotify made this from my description, so give it a quick look. Here's the exact order as a reference:"*,
    followed by the ordered list (§5).

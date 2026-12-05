@@ -28,7 +28,8 @@ First public release.
 - Listening history from the connector is names only (no counts); "top artists" returns Made For You playlists.
   The playbook says so, and taste-map's numbers still come only from exports or screenshots.
 - The settings name is now "Create and edit files" (Settings → Capabilities).
+- `generate_playlist` kept an exact 3-song list in order (checked in the Spotify app). Generated playlists aren't
+  added to Your Library, so skills point people to the link.
 
 ### Pending confirmation
-- Whether `generate_playlist` keeps an exact order (it ran, but returns no track list; checked in the Spotify app).
 - Export field names follow public descriptions and are confirmed against a real export with `inspect_export.py`.
