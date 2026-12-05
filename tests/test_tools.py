@@ -10,6 +10,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 
+import build_zips  # noqa: E402
 import lint_skills  # noqa: E402
 import sync_shared  # noqa: E402
 
@@ -94,6 +95,35 @@ class LintTest(unittest.TestCase):
                 "metadata:\n  version: \"1.0.0\"\n"
             ))
             self.assertTrue(any("200 characters" in p for p in lint_skills.lint_skill(d, "1.0.0")))
+
+
+class BuildZipsTest(unittest.TestCase):
+    def test_zip_layout(self):
+        import zipfile
+        with tempfile.TemporaryDirectory() as tmp:
+            built = build_zips.build(out=Path(tmp))
+            names = {p.name for p in built}
+            skills = sorted(p.name for p in (ROOT / "skills").iterdir() if p.is_dir())
+            self.assertEqual(names, {"%s.zip" % s for s in skills} | {"beyond-your-loop-plugin.zip"})
+            for s in skills:
+                with zipfile.ZipFile(Path(tmp) / ("%s.zip" % s)) as zf:
+                    members = zf.namelist()
+                    self.assertIn("%s/SKILL.md" % s, members)
+                    self.assertTrue(all(m.startswith(s + "/") for m in members))
+                    self.assertIn("%s/references/passport-schema.md" % s, members)
+                    self.assertIn("%s/scripts/passport.py" % s, members)
+                    self.assertFalse(any("__pycache__" in m for m in members))
+            with zipfile.ZipFile(Path(tmp) / "beyond-your-loop-plugin.zip") as zf:
+                members = zf.namelist()
+                self.assertIn(".claude-plugin/plugin.json", members)
+                self.assertIn("skills/bridge/SKILL.md", members)
+                self.assertFalse(any(m.startswith(("tests/", "evals/", "bin/")) for m in members))
+
+    def test_reproducible(self):
+        with tempfile.TemporaryDirectory() as a, tempfile.TemporaryDirectory() as b:
+            first = [p.read_bytes() for p in build_zips.build(out=Path(a))]
+            second = [p.read_bytes() for p in build_zips.build(out=Path(b))]
+            self.assertEqual(first, second)
 
 
 if __name__ == "__main__":
