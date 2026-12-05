@@ -1,0 +1,26 @@
+[
+ {
+  "endTime": "2024-06-01 09:00",
+  "artistName": "Mina Okafor",
+  "trackName": "Brass Morning",
+  "msPlayed": 230000
+ },
+ {
+  "endTime": "2024-06-01 09:05",
+  "artistName": "Mina Okafor",
+  "trackName": "Red Earth",
+  "msPlayed": 190000
+ },
+ {
+  "endTime": "2024-06-02 22:10",
+  "artistName": "Velvet Static",
+  "trackName": "Orange Hum",
+  "msPlayed": 15000
+ },
+ {
+  "endTime": "2024-07-15 16:40",
+  "artistName": "Los Relámpagos",
+  "trackName": "Lluvia de Neón",
+  "msPlayed": 205000
+ }
+]

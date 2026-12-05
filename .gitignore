@@ -14,7 +14,11 @@ music-passport.md
 !docs/examples/*.passport.md
 !docs/examples/music-passport.md
 summary.json
-artist_genres.json
+shares.json
+artist_labels.json
+
+# Synthetic test fixtures are safe to commit (see tests/fixtures/build_fixtures.py)
+!tests/fixtures/**
 
 # ── Build output ───────────────────────────────────────────────────
 dist/

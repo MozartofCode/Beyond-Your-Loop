@@ -1,0 +1,36 @@
+{
+ "tracks": [
+  {
+   "artist": "Mina Okafor",
+   "album": "Lagos to Leeds",
+   "track": "Brass Morning",
+   "uri": "spotify:track:SYNTH1"
+  },
+  {
+   "artist": "Mina Okafor",
+   "album": "Lagos to Leeds",
+   "track": "Red Earth",
+   "uri": "spotify:track:SYNTH2"
+  },
+  {
+   "artist": "Velvet Static",
+   "album": "Fuzz Garden",
+   "track": "Orange Hum",
+   "uri": "spotify:track:SYNTH3"
+  }
+ ],
+ "albums": [
+  {
+   "artist": "Mina Okafor",
+   "album": "Lagos to Leeds",
+   "uri": "spotify:album:SYNTH"
+  }
+ ],
+ "artists": [
+  {
+   "name": "Mina Okafor",
+   "uri": "spotify:artist:SYNTH"
+  }
+ ],
+ "shows": []
+}

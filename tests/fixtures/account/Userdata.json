@@ -1,0 +1,7 @@
+{
+ "username": "synthetic-user",
+ "email": "nobody@example.invalid",
+ "country": "ZZ",
+ "birthdate": "1900-01-01",
+ "postalCode": "00000"
+}
