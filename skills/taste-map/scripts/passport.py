@@ -522,6 +522,11 @@ def _short_list(items, limit=6):
     return shown
 
 
+def _count(items, noun):
+    n = len(items or [])
+    return "%d %s%s" % (n, noun, "" if n == 1 else "s")
+
+
 def render_header(data):
     fav = data.get("favorites") or {}
     dis = data.get("dislikes") or {}
@@ -549,8 +554,9 @@ def render_header(data):
         "- **Adventurousness:** %s (%s/5) · default distance: %s"
         % (_bar(data.get("adventurousness")), data.get("adventurousness", "?"), data.get("default_distance", "near")),
         "- **This week's dig:** %s" % dig_line,
-        "- **So far:** %d tracks recommended · %d albums dug · %d genres explored"
-        % (len(data.get("recommended") or []), len(data.get("digs") or []), len(data.get("explored_genres") or [])),
+        "- **So far:** %s recommended · %s dug · %s explored"
+        % (_count(data.get("recommended"), "track"), _count(data.get("digs"), "album"),
+           _count(data.get("explored_genres"), "genre")),
         "",
         "> **Keep this file.** Next time, attach it (or paste it) at the start of a chat and Claude picks up where you",
         "> left off. You can edit anything — just keep the yaml block below intact.",
