@@ -1,0 +1,16 @@
+{
+  "name": "beyond-your-loop",
+  "owner": {
+    "name": "Bertan Berker"
+  },
+  "metadata": {
+    "description": "Music discovery skills that explain what you hear."
+  },
+  "plugins": [
+    {
+      "name": "beyond-your-loop",
+      "source": "./",
+      "description": "Grow your music taste one small step at a time. Bridges from songs you love to new music, with why each pick connects and one thing to listen for."
+    }
+  ]
+}

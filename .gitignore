@@ -1,0 +1,31 @@
+# ── Personal listening data: never commit ──────────────────────────
+private/
+my_spotify_data*
+Spotify*Data*/
+Spotify Account Data/
+Spotify Extended Streaming History/
+Streaming_History*
+StreamingHistory*
+YourLibrary.json
+Userdata.json
+Inferences.json
+*.passport.md
+music-passport.md
+!docs/examples/*.passport.md
+!docs/examples/music-passport.md
+summary.json
+artist_genres.json
+
+# ── Build output ───────────────────────────────────────────────────
+dist/
+evals/results/
+
+# ── Python ─────────────────────────────────────────────────────────
+__pycache__/
+*.pyc
+.venv/
+
+# ── OS / editors ───────────────────────────────────────────────────
+.DS_Store
+.idea/
+.vscode/
