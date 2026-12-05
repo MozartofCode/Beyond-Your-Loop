@@ -108,8 +108,8 @@ gives you back an updated copy.
   Claude always gives you the exact order to check against.
 - **Without it**, everything still works. Picks are checked with web search, and you get an ordered list with links
   you can add by hand on any service.
-- The connector can show Claude your recent and most-played music, but only when you ask. For a full,
-  number-based taste map, use your Spotify data export (see below).
+- The connector can show Claude the names of your recent music and your "On Repeat" playlists, but only when you ask,
+  and without play counts. For a full, number-based taste map, use your Spotify data export (see below).
 
 ## Your data and privacy
 

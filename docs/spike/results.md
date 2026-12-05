@@ -25,17 +25,30 @@ playlist back to check it.
 
 Returned `url`s carry tracking parameters (`utm_source=anthropic…`). Show them exactly as returned.
 
-## Part B: playlists ⏳ needs the user's go-ahead
+## Part B: playlists ✅ ran (2026-12-05) · order check ⏳ in the Spotify app
 
-- **B1 (exact order through a description):** run `generate_playlist` with "Create a playlist with exactly these 3
-  songs in this order…", then check in the Spotify app whether it kept exactly those songs, in order.
-- B2 (a vibe description): expected to work on Premium.
-- B3 (editing a playlist): **not possible.** No tool for it.
+- **B1 (exact order through a description):** `generate_playlist` with "Create a playlist called … with exactly these
+  3 songs in this order and no other songs: 1. "Maria También" by Khruangbin, 2. "Goca Dünya" by Altin Gün,
+  3. "Redbone" by Childish Gambino." **Succeeded** on Premium. It returned one playlist entity
+  (`entity_type: COLLECTION`, its own name "BYL Spike Exact Order" rather than the requested one, `url`, `uri`,
+  `is_ai_playlist: true`, `can_edit_items: true`, a generated cover). **It does not return the tracks**, so whether
+  it kept exactly those songs in that order can only be checked by opening it in the Spotify app.
+- B2 (a vibe description): expected to work on Premium; same call shape as B1.
+- B3 (editing a playlist): **not possible.** No tool for it, even though `can_edit_items` is true (the person can
+  edit it in the app).
 
-## Part C: listening history ⏳ needs the user's go-ahead
+## Part C: listening history ✅ (2026-12-05)
 
-Does `search` really return recently played and top artists? What shape does it come back in (names only, or
-counts)?
+| Query | What came back |
+| --- | --- |
+| "my recently played tracks" | 7 tracks (`MUSIC`) with `duration_ms` and `bpm`. **No play counts, no timestamps.** Some items were filtered out for licensing (reported in `explanations`). |
+| "my top artists" / "my most played songs" | **Not ranked artists.** Spotify's Made For You playlists ("Your Top Songs 2026", "On Repeat", "Repeat Rewind", mood mixes), whose descriptions carry genre hints ("Also try pop, alternative, indie…"). It can also mix in other users' public playlists with the same name. |
+
+Catalog search worked before signing in; the personal queries needed the connector to be authenticated.
+
+**Conclusion:** the connector gives **names without numbers**. Every number in taste-map still comes from the export
+parser or from what's printed on a screenshot. The connector can, with consent, supply names (recent tracks) and point
+the person to their "On Repeat" / "Your Top Songs" playlists.
 
 ## Part D: plugin install ✅ in Claude Code · ⏳ in claude.ai
 
@@ -49,4 +62,6 @@ counts)?
 2. Free accounts get a single neutral "needs Premium" line plus the ordered list.
 3. Strict matching rules, including Turkish and other look-alike letters, are in `shared/connector-playbook.md` §2.
 4. `bpm` from search may be quoted (attributed to Spotify) on rhythm steps.
-5. Listening history via `search` is used only when the person asks. It's pending Part C.
+5. Listening history via `search` is used only when the person asks, as names only. It returns no counts, and "top
+   artists" comes back as Made For You playlists, not a ranked list.
+6. `generate_playlist` returns the playlist but not its tracks, so the exact-order reference list stays mandatory.

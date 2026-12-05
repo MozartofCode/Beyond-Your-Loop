@@ -25,8 +25,10 @@ First public release.
   `get_currently_playing`, `save_to_library`, `remove_from_library`). Playlists are generated from a description
   (Premium only) with the exact order always shown as a reference. Matching is strict, with look-alike letters
   folded (Spotify writes "Altin Gün"). See `docs/spike/results.md`.
+- Listening history from the connector is names only (no counts); "top artists" returns Made For You playlists.
+  The playbook says so, and taste-map's numbers still come only from exports or screenshots.
 - The settings name is now "Create and edit files" (Settings → Capabilities).
 
 ### Pending confirmation
-- Whether `generate_playlist` keeps an exact order, and what listening history `search` returns (spike Parts B and C).
+- Whether `generate_playlist` keeps an exact order (it ran, but returns no track list; checked in the Spotify app).
 - Export field names follow public descriptions and are confirmed against a real export with `inspect_export.py`.

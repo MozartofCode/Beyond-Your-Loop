@@ -56,13 +56,24 @@ Say you couldn't find them and ask for a song title or spelling.
 
 ## 3. Listening history (only when asked)
 
-`search` can return the person's recently played, most-played and liked items. Use this **only** when the person
-asks ("use my Spotify", "what have I been playing?") or agrees to it in taste-map:
+Use this **only** when the person asks ("use my Spotify", "what have I been playing?") or agrees to it in taste-map.
+Say what you're fetching before you do it. What `search` actually returns (tested 2026-12-05):
 
-- Say what you're fetching before you do it.
-- Use what it returns as names and ranks only. **Never invent play counts or percentages** from it. If the tool
-  returns numbers, you may quote them as Spotify's.
+- **"my recently played tracks"** → a handful of tracks (names, artists, `duration_ms`, `bpm`). **No play counts and
+  no timestamps.**
+- **"my top artists" / "my most played"** → **not a ranked list.** Spotify's Made For You playlists ("Your Top Songs
+  <year>", "On Repeat", "Repeat Rewind", mood mixes). Their descriptions may hint at genres. Results can also include
+  *other users'* public playlists with the same name: only trust items whose creator is Spotify.
+
+So:
+
+- Use what comes back as **names only**. Never invent play counts, ranks or percentages. Never turn a playlist
+  description's genre hints into shares.
+- You may link the person's "On Repeat" or "Your Top Songs" playlist (the `url` as returned) and ask them to tell you
+  which artists in it they love.
 - Don't put raw history in the Passport. Add favorites only after the person confirms them.
+- If personal queries fail with an authentication error, say the Spotify connector needs reconnecting
+  (Settings → Connectors) and carry on without it.
 
 ## 4. Make a playlist (Premium only)
 
@@ -72,7 +83,8 @@ Only when the person asks ("make it a playlist").
    `Create a playlist called "Beyond Your Loop: Redbone → Mdou Moctar" with exactly these 5 songs in this order:
    1. "I'd Rather Be with You" by Bootsy's Rubber Band, 2. … Do not add other songs.`
 2. **Be honest about the limits.** Spotify builds generated playlists itself, so it may add, drop or reorder songs,
-   and there's no tool to check the result. Show the link it returned and say:
+   and may give it its own name. The response is the playlist (`name`, `url`, `uri`) **without its tracks**, and
+   there's no tool to read it back. Show the link it returned and say:
    *"Spotify made this from my description, so give it a quick look. Here's the exact order as a reference:"*,
    followed by the ordered list (§5).
 3. If the response says **NOT_SUBSCRIBED** or **PREMIUM_REQUIRED_FALLBACK** (a Free account):
