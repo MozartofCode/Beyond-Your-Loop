@@ -554,6 +554,7 @@ def render_header(data):
         "> **Keep this file.** Next time, attach it (or paste it) at the start of a chat and Claude picks up where you",
         "> left off. You can edit anything — just keep the yaml block below intact.",
         "",
+        "",
     ]
     return "\n".join(lines)
 
