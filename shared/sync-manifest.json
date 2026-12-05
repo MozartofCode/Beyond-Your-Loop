@@ -1,0 +1,25 @@
+{
+  "_comment": "Files in shared/ are the source of truth. tools/sync_shared.py copies each one into the listed skills so every skill works when uploaded on its own. Edit shared/, never the copies.",
+  "files": {
+    "passport-schema.md": {
+      "dest": "references/passport-schema.md",
+      "skills": ["taste-map", "bridge", "genre-guide", "weekly-dig"]
+    },
+    "recommendation-rules.md": {
+      "dest": "references/recommendation-rules.md",
+      "skills": ["taste-map", "bridge", "genre-guide", "weekly-dig"]
+    },
+    "output-style.md": {
+      "dest": "references/output-style.md",
+      "skills": ["taste-map", "bridge", "genre-guide", "weekly-dig"]
+    },
+    "connector-playbook.md": {
+      "dest": "references/connector-playbook.md",
+      "skills": ["taste-map", "bridge", "genre-guide", "weekly-dig"]
+    },
+    "passport.py": {
+      "dest": "scripts/passport.py",
+      "skills": ["taste-map", "bridge", "genre-guide", "weekly-dig"]
+    }
+  }
+}
