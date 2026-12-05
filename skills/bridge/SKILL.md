@@ -22,6 +22,9 @@ Read these before your first answer in a chat. They're short and they're the rul
 - `references/connector-playbook.md`: Spotify search, playlists, and the no-connector list
 - `references/passport-schema.md`: when a Music Passport is attached, or when you update one
 
+> Paths like `scripts/…` and `references/…` are relative to this skill's folder. In Claude Code use
+> `${CLAUDE_SKILL_DIR}/scripts/…`; in the Claude apps the skill folder is copied into the code sandbox.
+
 ## Flow
 
 ### 1. Get a starting point (fast: aim for a first bridge within a minute or two)

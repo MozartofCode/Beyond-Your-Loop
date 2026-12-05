@@ -26,6 +26,9 @@ References (read when the step says so):
 - `references/recommendation-rules.md` and `references/output-style.md`: shared rules and layout
 - `references/passport-schema.md`: creating and updating the Passport
 
+> Paths like `scripts/…` and `references/…` are relative to this skill's folder. In Claude Code use
+> `${CLAUDE_SKILL_DIR}/scripts/…`; in the Claude apps the skill folder is copied into the code sandbox.
+
 ## Flow
 
 ### 1. Start
