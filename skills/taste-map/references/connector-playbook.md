@@ -89,6 +89,9 @@ Only when the person asks ("make it a playlist").
    there's no tool to read it back. Show the link it returned and say:
    *"Spotify made this from my description, so give it a quick look. Here's the exact order as a reference:"*,
    followed by the ordered list (§5).
+   **The playlist is not added to Your Library**, and `search` can't find it afterwards. Tell the person to open it
+   from the link. Offer to add it to their library with `save_to_library` (the playlist's `uri`), and do it only if
+   they say yes.
 3. If the response says **NOT_SUBSCRIBED** or **PREMIUM_REQUIRED_FALLBACK** (a Free account):
    - Say once, neutrally, that making playlists needs Spotify Premium. Don't promote it, and don't retry.
    - Give the ordered list.

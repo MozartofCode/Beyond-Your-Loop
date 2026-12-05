@@ -33,6 +33,9 @@ Returned `url`s carry tracking parameters (`utm_source=anthropic…`). Show them
   (`entity_type: COLLECTION`, its own name "BYL Spike Exact Order" rather than the requested one, `url`, `uri`,
   `is_ai_playlist: true`, `can_edit_items: true`, a generated cover). **It does not return the tracks**, so whether
   it kept exactly those songs in that order can only be checked by opening it in the Spotify app.
+- **The new playlist does not appear in Your Library**, and `search` ("my playlist BYL Spike Exact Order") didn't
+  find it either. It opens fine from the returned link. Skills now tell people to open it from the link and offer
+  `save_to_library` to add it.
 - B2 (a vibe description): expected to work on Premium; same call shape as B1.
 - B3 (editing a playlist): **not possible.** No tool for it, even though `can_edit_items` is true (the person can
   edit it in the app).
