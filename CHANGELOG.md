@@ -20,7 +20,13 @@ First public release.
 - Tooling: `sync_shared.py`, `lint_skills.py`, `build_zips.py`. CI, unit tests, synthetic fixtures, 20
   `claude plugin eval` cases, and a manual test matrix.
 
+### Changed (after the connector spike)
+- The connector playbook now matches the connector's real tools (`search`, `generate_playlist`,
+  `get_currently_playing`, `save_to_library`, `remove_from_library`). Playlists are generated from a description
+  (Premium only) with the exact order always shown as a reference. Matching is strict, with look-alike letters
+  folded (Spotify writes "Altin Gün"). See `docs/spike/results.md`.
+- The settings name is now "Create and edit files" (Settings → Capabilities).
+
 ### Pending confirmation
-- Spotify connector behaviour (exact ordered playlists, tool parameters) is designed defensively from the public
-  listing. It will be confirmed by the Phase 0 spike (`docs/spike/`).
+- Whether `generate_playlist` keeps an exact order, and what listening history `search` returns (spike Parts B and C).
 - Export field names follow public descriptions and are confirmed against a real export with `inspect_export.py`.

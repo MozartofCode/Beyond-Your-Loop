@@ -5,89 +5,111 @@
 Beyond Your Loop works **with or without** the official Spotify connector in Claude. This file says how to use it
 when it's there, and what to do when it isn't. Beyond Your Loop is not affiliated with Spotify.
 
-> **Status:** written from the connector's public listing (December 2026). Its tools are `search`,
-> `create_playlist`, `fetch_tracks`, `add_to_library`, `remove_from_library` and `get_currently_playing`. Exact
-> parameters vary, so **always read the tool definitions you actually have** and adapt. The Phase 0 spike results
-> (`docs/spike/results.md` in the repo) will confirm the details.
+> **Verified 2026-12-05** from the connector's own tool definitions and live searches (see `docs/spike/results.md` in
+> the repo). If the tools you see differ, **follow the definitions you actually have** and adapt.
 
-## 1. Is the connector here?
+## 1. The tools
 
-Look at your available tools. Spotify tools usually have names containing `spotify`, or are listed under a Spotify
-connector. If you have them, `connected = yes` for this chat. If not, use the **no connector** path below and don't
+| Tool | What it does | Account |
+| --- | --- | --- |
+| `search` | Finds tracks, albums, artists, playlists, podcasts. Can also return the person's recently played, most-played and liked items, and recommendations | Free or Premium |
+| `generate_playlist` | Makes a **private playlist from a text description**. There is **no** way to pass an exact track list, and no tool to read a playlist back | **Premium only** |
+| `get_currently_playing` | What's playing right now | Free or Premium |
+| `save_to_library` / `remove_from_library` | Save or remove one item by its Spotify URI | Free or Premium |
+
+The connector's own rules, which you must follow:
+
+- **Every call needs `language`:** the person's BCP 47 locale (`en-US`, `tr-TR`, `pt-BR`…).
+- Write prompts **in the person's language**, at most 1,000 characters.
+- Replace names or usernames with "me" or "my".
+- **Only show links the tool returned. Never construct Spotify URLs while the connector is in use.**
+- Never fabricate or alter names, metadata or links. Don't claim something was saved unless `save_to_library`
+  succeeded.
+
+If no Spotify tools are present, `connected = unknown` for this chat. Use the **no connector** path (§5), and don't
 ask the person to connect unless they want a playlist made for them.
 
-Never claim to have called a tool you didn't call.
-
-**What the connector does *not* give you:** there is no tool for top artists, play counts or listening history. Never
-say you've "looked at their listening". For taste data, use what they tell you, their Passport, or taste-map with an
-export.
-
-## 2. Verify a track (search)
+## 2. Verify a track or album (search)
 
 For every pick:
 
-1. Call `search` for the track, using the most specific query the tool allows. Typically artist plus title, with
-   the type set to track if there's a type parameter.
-2. **Accept only if** the result's artist matches (ignoring case and accents, "The", and "&" vs "and") **and** the
-   title matches, ignoring suffixes like "- Remastered 2011", "(Live)" or "feat. …".
-3. Prefer the original studio version. Avoid karaoke, "made famous by", tribute and sped-up versions.
-4. Keep the URL or ID the tool returned. That's the only link you may show.
-5. No exact match → the pick fails. Replace it with another track that fits the same step, and verify again. Don't
-   show near-misses.
+1. Call `search` with `prompt: "\"<Title>\" by <Artist>"` and `limit: 3`–`5`. For an album: `"<Album>" album by
+   <Artist>`.
+2. Look only at results with `entity_type: "MUSIC"` (tracks) or `"COLLECTION"` (albums). Ignore podcast episodes.
+3. **Accept only if** the artist matches **and** the title matches. When comparing:
+   - Ignore case, accents and look-alike letters: Spotify writes **Altin Gün** for Altın Gün (`ı` = `i`, `ş` = `s`,
+     `ç` = `c`, `ö` = `o`, `ü` = `u`, `ã` = `a`…).
+   - Ignore a leading "The", and treat "&" and "and" as the same.
+   - Ignore suffixes like "- Remastered 2011", "(Live)" or "feat. …".
+4. **A miss does not come back empty.** Search returns the nearest unrelated things (for a made-up band it returned
+   "Marmalade" and "The Velvet Alley"). If nothing matches exactly, the pick **fails**: replace it and verify the
+   replacement.
+5. Prefer the original album version over a single, remaster or compilation when there's a choice. Note the
+   `parent.name` (album).
+6. Keep the result's `url` (the link to show, exactly as returned) and `uri` (for saving).
+7. Results also include `duration_ms` and sometimes `bpm`. You may use these numbers, attributed to Spotify ("about
+   98 BPM according to Spotify"), for example on a `rhythm` step. Never estimate a tempo yourself.
 
-For an **artist** you've never heard of (a user's obscure favorite): search for the artist. If there's no match,
-don't invent a bio. Say you couldn't find them and ask for a song title or a spelling check.
+To save calls, you may search several picks at once ("Find these tracks: 1. … 2. …", `limit: 20`). Then verify each
+one strictly as above, and search individually for any you can't match.
 
-Batch where you can, but verify every pick before showing the list.
+**Unknown or obscure artist** (a user's favorite): search for the artist. No exact match → don't invent anything.
+Say you couldn't find them and ask for a song title or spelling.
 
-## 3. Make a playlist
+## 3. Listening history (only when asked)
 
-Only when the person asks ("make it a playlist", "yes, playlist").
+`search` can return the person's recently played, most-played and liked items. Use this **only** when the person
+asks ("use my Spotify", "what have I been playing?") or agrees to it in taste-map:
 
-1. **Exact list first.** Call `create_playlist` with the verified tracks **in order**, using the IDs or URIs from search
-   if the tool accepts them. Name it `Beyond Your Loop · <start> → <end>` and add a one-line description with the path.
-2. **Check it.** If the response lists tracks, compare them with what you asked for. If it doesn't, call
-   `fetch_tracks` on the new playlist (if that tool can read a playlist) and compare.
-3. **Report honestly:**
-   - Matches → "Done: **Beyond Your Loop · Redbone → Tinariwen** (5 tracks, in order)" plus the link.
-   - Different (extra, missing or reordered tracks) → say exactly what differs, and give the ordered list (section 4)
-     so they can fix it by hand. Never claim it matched.
-   - The tool only takes a text description (a "vibe" playlist) → tell them it builds its own selection from a
-     description, so it won't follow the bridge exactly. Offer the ordered list instead (recommended), or the vibe
-     playlist as an extra.
-4. **Vibe playlists need Spotify Premium.** Offer one only as a bonus ("Want a longer Spotify-made playlist in this
-   mood too? That one needs Premium."). If it fails for a Free account, don't retry.
+- Say what you're fetching before you do it.
+- Use what it returns as names and ranks only. **Never invent play counts or percentages** from it. If the tool
+  returns numbers, you may quote them as Spotify's.
+- Don't put raw history in the Passport. Add favorites only after the person confirms them.
 
-Record what you learn in the Passport (`listener.spotify.connected: yes`, and `premium` only if they say so or a
-Premium-only feature clearly worked).
+## 4. Make a playlist (Premium only)
 
-## 4. No connector, or a Free account: the ordered list
+Only when the person asks ("make it a playlist").
 
-Always available, and always good enough:
+1. Call `generate_playlist` with a prompt in their language that names every track in order. For example:
+   `Create a playlist called "Beyond Your Loop: Redbone → Mdou Moctar" with exactly these 5 songs in this order:
+   1. "I'd Rather Be with You" by Bootsy's Rubber Band, 2. … Do not add other songs.`
+2. **Be honest about the limits.** Spotify builds generated playlists itself, so it may add, drop or reorder songs,
+   and there's no tool to check the result. Show the link it returned and say:
+   *"Spotify made this from my description, so give it a quick look. Here's the exact order as a reference:"*,
+   followed by the ordered list (§5).
+3. If the response says **NOT_SUBSCRIBED** or **PREMIUM_REQUIRED_FALLBACK** (a Free account):
+   - Say once, neutrally, that making playlists needs Spotify Premium. Don't promote it, and don't retry.
+   - Give the ordered list.
+   - Record `listener.spotify.premium: no` if they have a Passport.
+4. **Exact alternative, only on request:** you can save each verified track to their **Liked Songs** with
+   `save_to_library`, one URI at a time. Say that this changes their library and won't keep the order. Never do it
+   unprompted.
+
+Record what you learn in the Passport: `listener.spotify.connected: yes`, and `premium: yes` once a playlist was
+generated, or `no` after NOT_SUBSCRIBED.
+
+## 5. The ordered list (always available)
 
 ```
 🧭 Your bridge, in order: add these to a playlist in this order
-
-1. Khruangbin — "Maria También"
-   https://open.spotify.com/track/…            ← only if a tool returned it
-2. Altın Gün — "Goca Dünya"
-   https://open.spotify.com/search/Alt%C4%B1n%20G%C3%BCn%20Goca%20D%C3%BCnya
+1. Khruangbin — "Maria También" (Con Todo El Mundo)
+   https://open.spotify.com/track/…          ← with the connector: the url exactly as search returned it
+2. Altın Gün — "Goca Dünya" (On)
 ```
 
-- Use the real track URL only when a tool returned it.
-- Otherwise build a **search link**: `https://open.spotify.com/search/` + the URL-encoded `Artist Title`. A search link
-  is safe because it can't point to the wrong track ID.
-- Mention once that these links work in any browser or the Spotify app, and that the same artist and title can be
-  found on any other streaming service.
+- **With the connector:** use each track's `url` from search, exactly as returned.
+- **Without the connector:** give artist, title and album. You may add a Spotify search link built from the artist
+  and title (`https://open.spotify.com/search/` + URL-encoded `Artist Title`). It can't point to the wrong track. Never
+  guess a track ID.
+- Mention once that each artist and title can be found on any streaming service.
 
-## 5. Other tools
+## 6. Other tools
 
-- `get_currently_playing`: useful as a starting point ("bridge from what I'm playing now"). Use it only when they
-  ask.
-- `add_to_library` / `remove_from_library`: only on an explicit request ("save the album"). Never on your own.
-- **Playback:** only when asked.
+- `get_currently_playing`: for "bridge from what I'm playing now". Only when asked. Say "This is playing on
+  Spotify".
+- `save_to_library` / `remove_from_library`: only on an explicit request ("save the album").
 
-## 6. Failures
+## 7. Failures
 
 If a tool errors or times out, say so in one line and carry on with the ordered list. Don't retry more than once.
 Don't blame the person's account.

@@ -6,7 +6,7 @@ guesses. This takes about 15 minutes. Run it in **claude.ai** (web or desktop) i
 **Before you start**
 
 - Connect Spotify: claude.ai → Settings → Connectors → Spotify → Connect.
-- Turn on code execution: Settings → Capabilities → Code execution and file creation.
+- Turn on **Artifacts** and **Create and edit files**: Settings → Capabilities.
 - Do **not** install the Beyond Your Loop plugin yet (Part C does that), so it can't influence Parts A–B.
 
 For every prompt, copy back to me:
@@ -134,7 +134,7 @@ Then uninstall it again so it doesn't affect your other chats.
 
 ### D2. ZIP upload (claude.ai)
 
-1. Settings → Capabilities: make sure **code execution** is on.
+1. Settings → Capabilities: make sure **Create and edit files** is on.
 2. Customize → Skills → **Upload skill** → choose `dist/bridge-stub.zip` (I built it in the repo; it's git-ignored).
 3. Turn it on and repeat the test prompt.
 

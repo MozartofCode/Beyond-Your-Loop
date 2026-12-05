@@ -4,8 +4,8 @@
 | --- | --- | --- | --- |
 | **Typed** | Everyone; the fastest first win | Nothing | Favorites, dislikes, adventurousness |
 | **Screenshots** | People with Wrapped or top-list screenshots | Image upload | Only what's printed: names, ranks, any minutes shown |
-| **Account data** | About the last year | Code execution; Spotify's emailed ZIP | Counts, hours, top lists, time of day, library |
-| **Extended history** | Every year since they joined | Code execution; Spotify's emailed ZIP | All of the above plus skips, years, first-heard |
+| **Account data** | About the last year | Create and edit files on; Spotify's emailed ZIP | Counts, hours, top lists, time of day, library |
+| **Extended history** | Every year since they joined | Create and edit files on; Spotify's emailed ZIP | All of the above plus skips, years, first-heard |
 
 ## Typed: what to ask
 

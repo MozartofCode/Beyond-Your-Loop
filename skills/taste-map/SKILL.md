@@ -52,8 +52,8 @@ If they already gave artists in their first message, skip the menu and use them.
   `default_distance`.
 - **Screenshots:** follow `screenshot-intake.md`. Transcribe only what's printed, show the list, and ask them to
   confirm or fix it before you use it.
-- **Export:** follow `export-formats.md`. This **needs code execution**. If it's off, say so plainly (how to turn it
-  on: Settings → Capabilities), and offer the typed path meanwhile. Run:
+- **Export:** follow `export-formats.md`. This **needs code execution** (in the Claude apps: Settings → Capabilities →
+  **Create and edit files**). If it's off, say so plainly with that path, and offer the typed path meanwhile. Run:
 
   ```bash
   python scripts/parse_export.py <every uploaded file, folder or zip> --out summary.json
