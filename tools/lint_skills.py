@@ -10,6 +10,8 @@ Checks per skills/<name>/SKILL.md:
   - license is MIT; metadata values are strings; metadata.version matches plugin.json
   - SKILL.md is under 500 lines
   - every references/... or scripts/... path mentioned in SKILL.md exists
+
+Also checks the frontmatter of every evals/*/prompt.md and evals/*/graders/*.md for values strict YAML rejects.
 """
 
 import json
@@ -43,6 +45,39 @@ def frontmatter(text):
     return data, None
 
 
+def strict_yaml_problems(block):
+    """Catch values a strict YAML parser rejects but our lenient reader accepts."""
+    problems = []
+    for line in block.splitlines():
+        m = re.match(r"^\s*([\w-]+):\s+(.*)$", line)
+        if not m or not m.group(2):
+            continue
+        key, value = m.group(1), m.group(2).rstrip()
+        if value[0] in "\"'":
+            close = value.find(value[0], 1)
+            while value[0] == "'" and close != -1 and value[close + 1:close + 2] == "'":
+                close = value.find("'", close + 2)
+            rest = value[close + 1:].strip() if close != -1 else ""
+            if close == -1 or (rest and not rest.startswith("#")):
+                problems.append("the value of '%s' starts with a quote but has text after the closing quote; quote the whole value" % key)
+        elif value[0] not in "[{" and (": " in value or " #" in value):
+            problems.append("quote the value of '%s': it contains ': ' or ' #', which strict YAML parsers reject" % key)
+    return problems
+
+
+def lint_evals(root):
+    problems = []
+    files = sorted((root / "evals").glob("*/prompt.md")) + sorted((root / "evals").glob("*/graders/*.md"))
+    for f in files:
+        text = f.read_text(encoding="utf-8")
+        if not text.startswith("---\n"):
+            continue
+        end = text.find("\n---", 4)
+        for p in strict_yaml_problems(text[4:end]):
+            problems.append("%s: %s" % (f.relative_to(root), p))
+    return problems
+
+
 def lint_skill(skill_dir, plugin_version):
     problems = []
     md = skill_dir / "SKILL.md"
@@ -53,10 +88,7 @@ def lint_skill(skill_dir, plugin_version):
     if err:
         return [err]
     end = text.find("\n---", 4)
-    for line in text[4:end].splitlines():
-        m = re.match(r"^\s*([\w-]+):\s+(.*)$", line)
-        if m and m.group(2) and m.group(2)[0] not in "\"'[{" and (": " in m.group(2) or " #" in m.group(2)):
-            problems.append("quote the value of '%s': it contains ': ' or ' #', which strict YAML parsers reject" % m.group(1))
+    problems.extend(strict_yaml_problems(text[4:end]))
     extra = set(fm) - ALLOWED_KEYS
     if extra:
         problems.append("frontmatter keys not accepted by claude.ai upload: %s" % ", ".join(sorted(extra)))
@@ -102,10 +134,16 @@ def main(root=ROOT):
             fm, _ = frontmatter((skill / "SKILL.md").read_text(encoding="utf-8"))
             descriptions[skill.name] = fm["description"]
             print("✓ %s (%d-char description)" % (skill.name, len(fm["description"])))
-    if failed:
-        print("%d skill(s) need fixing." % failed)
+    eval_problems = lint_evals(root) if (root / "evals").is_dir() else []
+    for p in eval_problems:
+        print("✗ " + p)
+    if failed or eval_problems:
+        if failed:
+            print("%d skill(s) need fixing." % failed)
+        if eval_problems:
+            print("%d eval frontmatter problem(s)." % len(eval_problems))
         return 1
-    print("All %d skills pass." % len(skills))
+    print("All %d skills pass. Eval frontmatter OK." % len(skills))
     return 0
 
 

@@ -106,6 +106,12 @@ class LintTest(unittest.TestCase):
             ))
             self.assertTrue(any("200 characters" in p for p in lint_skills.lint_skill(d, "1.0.0")))
 
+    def test_lint_flags_text_after_closing_quote(self):
+        bad = lint_skills.strict_yaml_problems("description: 'I hated all of these' feedback")
+        self.assertTrue(any("closing quote" in p for p in bad))
+        good = "description: \"'I hated all of these' feedback\"\nother: 'it''s fine'\nplain: hello"
+        self.assertEqual(lint_skills.strict_yaml_problems(good), [])
+
 
 class BuildZipsTest(unittest.TestCase):
     def test_zip_layout(self):

@@ -1,5 +1,5 @@
 ---
-description: 'I hated all of these' feedback
+description: "'I hated all of these' feedback"
 max_turns: 25
 allowed_tools: [Skill, Read, Write, Bash, WebSearch, WebFetch]
 ---
