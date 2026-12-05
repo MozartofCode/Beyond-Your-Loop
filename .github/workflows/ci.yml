@@ -18,6 +18,10 @@ jobs:
           python-version: ${{ matrix.python }}
       - name: Unit tests
         run: python -m unittest discover -s tests -v
+      - name: Passport tests with PyYAML (as in the claude.ai sandbox)
+        run: |
+          pip install pyyaml
+          python -m unittest tests.test_passport -v
       - name: Shared files in sync
         if: hashFiles('tools/sync_shared.py') != ''
         run: python tools/sync_shared.py --check
