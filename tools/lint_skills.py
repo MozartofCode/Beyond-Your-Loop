@@ -75,6 +75,9 @@ def lint_evals(root):
         end = text.find("\n---", 4)
         for p in strict_yaml_problems(text[4:end]):
             problems.append("%s: %s" % (f.relative_to(root), p))
+        if re.search(r"^(pattern|input_match):.*\(\?[a-z]+\)", text[4:end], re.M):
+            problems.append("%s: inline regex flags like (?s) or (?i) don't work in the JavaScript eval runner; "
+                            "use [\\s\\S] or flags: i" % f.relative_to(root))
     return problems
 
 

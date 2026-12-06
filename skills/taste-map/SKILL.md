@@ -47,9 +47,11 @@ If they already gave artists in their first message, skip the menu and use them.
 
 ### 2. Gather
 
-- **Typed:** collect favorites, at least one dislike if they have one, and ask **one** question: *"When you try new
-  music, do you like it close to what you know, or quite different?"* That sets `adventurousness` (1–5) and
-  `default_distance`.
+- **Typed:** collect favorites and any dislikes. **If they gave three or more artists or songs, don't stop to ask
+  anything: build the map now** with `adventurousness: 2` / `default_distance: near`, and ask the one distance
+  question at the end (*"When you try new music, do you like it close to what you know, or quite different?"*).
+  Their answer updates `adventurousness` (1–5) and `default_distance`. With fewer than three, ask for a few more
+  first (`intake-paths.md`).
 - **Screenshots:** follow `screenshot-intake.md`. Transcribe only what's printed, show the list, and ask them to
   confirm or fix it before you use it.
 - **Export:** follow `export-formats.md`. This **needs code execution** (in the Claude apps: Settings → Capabilities →

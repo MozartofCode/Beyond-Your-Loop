@@ -1,6 +1,6 @@
 ---
 type: regex
-pattern: '(?s)current_dig:\s*\n\s+album: '
+pattern: 'current_dig:[\s\S]{0,40}album: '
 match: contains
-target: last_message
+target: trace
 ---

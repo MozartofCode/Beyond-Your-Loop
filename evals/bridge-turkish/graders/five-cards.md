@@ -1,6 +1,6 @@
 ---
 type: regex
-pattern: '(?s)((Changes|Değişen|Değişiklik)[^\n]*?:.*?){5}'
+pattern: '((Changes|Değişen|Değişiklik)[^\n]*?:[\s\S]*?){5}'
 match: contains
 target: last_message
 ---

@@ -1,6 +1,6 @@
 ---
 type: regex
-pattern: '(?s)passport_version: 1.*Taylor Swift'
+pattern: 'passport_version: 1[\s\S]*Taylor Swift'
 match: contains
-target: last_message
+target: trace
 ---

@@ -14,7 +14,8 @@ Ask in one friendly message, and accept any shape of answer:
 > Tell me 5–10 artists or songs you love right now. The ones you'd put on without thinking. And if there's
 > anything you really can't stand (a genre, a sound, a type of voice), mention it too.
 
-Then **one** follow-up for distance:
+If they've given three or more, build the map straight away (defaults: adventurousness 2, near) and ask **one**
+follow-up for distance at the end:
 
 > When you try new music, do you like it **close** to what you know, **a bit different**, or **surprise me**?
 

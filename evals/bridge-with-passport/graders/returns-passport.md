@@ -1,6 +1,6 @@
 ---
 type: regex
-pattern: '(?s)passport_version: 1.*skill: bridge'
+pattern: 'passport_version: 1[\s\S]*skill: bridge'
 match: contains
-target: last_message
+target: trace
 ---
