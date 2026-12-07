@@ -47,7 +47,7 @@ If they already gave artists in their first message, skip the menu and use them.
 
 ### 2. Gather
 
-- **Typed:** collect favorites and any dislikes. **If they gave three or more artists or songs, don't stop to ask
+- **Typed:** collect favorites and any dislikes (record only dislikes they actually said; don't infer extra ones). **If they gave three or more artists or songs, don't stop to ask
   anything: build the map now** with `adventurousness: 2` / `default_distance: near`, and ask the one distance
   question at the end (*"When you try new music, do you like it close to what you know, or quite different?"*).
   Their answer updates `adventurousness` (1–5) and `default_distance`. With fewer than three, ask for a few more
@@ -62,8 +62,9 @@ If they already gave artists in their first message, skip the menu and use them.
   ```
 
   Read only the JSON it prints. **Never open or print raw history rows**, and never read other export files (user
-  data, payments, search history). If it prints an `error`, explain it in plain words and suggest the fix the
-  message gives.
+  data, payments, search history). If it prints an `error`, explain it in one or two plain sentences (e.g.
+  "these files look empty or damaged, so there's no listening history in them"), with no file-by-file table, byte
+  counts or words like JSON or fields. Then give the fix and offer the typed path.
 - **Genres and eras** (exports have none): label the top 25–30 artists with 1–2 genres and the decade they're best
   known for, in `artist_labels.json` (format in `export-formats.md`). Use web search for any artist you're not sure
   about, and leave out artists you can't place rather than guessing. Then run:

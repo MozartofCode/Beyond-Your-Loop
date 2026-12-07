@@ -66,7 +66,7 @@ Key outputs in `summary.json`:
 | `privacy` | which private fields were found and dropped |
 
 **Errors** come back as `{"error": "…"}` with exit code 3 (no history found) or 4 (files unreadable). Explain them
-in plain words. Common causes: they uploaded the wrong file (such as `Userdata.json`), an empty file, or a ZIP that
+in one or two plain sentences, without tables, byte counts or technical words (JSON, fields, keys). Common causes: they uploaded the wrong file (such as `Userdata.json`), an empty file, or a ZIP that
 didn't finish downloading.
 
 **Inspecting a new format:** `python scripts/inspect_export.py <files>` lists file names, row counts and field names
