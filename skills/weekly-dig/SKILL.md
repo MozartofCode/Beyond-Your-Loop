@@ -30,8 +30,8 @@ and don't reread files already read in this chat:
    land? A word is plenty (loved, liked, mixed, meh, not for me)."* "Didn't get to it" is fine: keep it, or swap.
    Record it (`dig-cycle.md` → *Recording a reaction*); adjust `gaps`, `dislikes.traits` or `adventurousness` by one
    notch at most if their words say something about taste.
-3. **Choose the next album** (`dig-cycle.md` → *Choosing*) and verify it exists with one search. Never invent an
-   album or its tracklist.
+3. **Choose the next album** (`dig-cycle.md` → *Choosing*): their last reaction decides the direction before any
+   gap does. Verify it exists with one search. Never invent an album or its tracklist.
 4. **Present it** in about 100 words:
 
    ```

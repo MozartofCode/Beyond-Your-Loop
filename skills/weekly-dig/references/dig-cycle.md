@@ -2,7 +2,18 @@
 
 ## Choosing
 
-Score candidates in your head. Don't show scores. Prefer, in order:
+**Their last reaction comes first, and overrides everything below.**
+
+- **Mixed or meh:** keep what they liked and clearly leave out what lost them. "Loved the first half, the noisy
+  tracks lost me" means nothing abrasive, fuzz-heavy or noisy, even if a gap points there, and not another album
+  from the same scene that leans the same way. Stay with the side they liked.
+- **Disliked:** come in one notch toward their favorites and leave that gap alone for a few weeks.
+- **Loved:** go one step from it (see 2 below).
+- **The warning test:** if you'd have to warn them about part of the album ("it gets rougher"), pick a different
+  album.
+- Say in one sentence how the new pick follows from their reaction.
+
+Then score candidates in your head (don't show scores) and prefer, in order:
 
 1. **A gap not yet dug** (`gaps` with no dig from that area yet): the reason it's a gap is the context you'll write.
 2. **A neighbor of a loved dig** (`digs` with `reaction: loved`): a different artist, one step away (the one-change
