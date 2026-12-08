@@ -1,6 +1,6 @@
 # Privacy note
 
-Beyond Your Loop is a set of instructions and small scripts that run **inside Claude**. It has **no server, no
+Beyond Your Loop is a set of instructions (plus, in the GitHub version, small scripts) that run **inside Claude**. It has **no server, no
 database, no analytics and no API keys**. The plugin's authors never see your data.
 
 ## What data is used, and where it goes
@@ -8,16 +8,22 @@ database, no analytics and no API keys**. The plugin's authors never see your da
 | Data | When | Where it's processed | What reaches the conversation |
 | --- | --- | --- | --- |
 | Artists and songs you type | Always | In your chat | What you typed |
-| Spotify data export (ZIP or JSON) | If you upload it | A script in Claude's **code sandbox** ("Create and edit files") | A short summary of counts (top artists, hours, years, skip rate). Never your raw history |
+| Spotify data export (ZIP or JSON) | If you upload it | Code in Claude's **code sandbox** ("Create and edit files") | A short summary of counts (top artists, hours, years, skip rate). Never your raw history |
 | Spotify connector | If you've connected it | Spotify's connector, called by Claude | Search results for tracks Claude checks; your recent or top music **only if you ask**; playlists you ask for |
 | Your Music Passport | If you attach or paste it | In your chat | Its contents (taste only) |
 
 Your chats, uploads and connector use are covered by **Anthropic's** privacy policy and settings, and your Spotify data
 by **Spotify's**. This plugin adds no other place your data goes.
 
-## What the export parser does
+## What the export reader does
 
-`skills/taste-map/scripts/parse_export.py` is short and readable. In summary:
+There are two versions, and both follow the same rules:
+
+- **Installed from GitHub:** a bundled script, `skills/taste-map/scripts/parse_export.py`, short and readable.
+- **Installed from Claude's plugin directory:** no bundled script. Claude writes that code itself in its sandbox,
+  following the written rules in `directory/beyond-your-loop/skills/taste-map/references/export-formats.md`.
+
+In summary:
 
 - It **opens only** listening-history files (`Streaming_History_Audio_*.json`, `StreamingHistory_*.json`,
   `endsong_*.json`) and `YourLibrary.json`. Other files in your export (user data, payments, search queries,
@@ -26,8 +32,8 @@ by **Spotify's**. This plugin adds no other place your data goes.
   `ip_addr_decrypted`, `user_agent_decrypted`, `username`, `conn_country`, `platform` and `offline_timestamp`
   immediately, and never stores or prints them. The summary lists which of these it found and dropped.
 - It outputs **counts only** (a few kilobytes), and Claude is instructed never to print raw rows.
-- It's tested with synthetic data, including checks that no private value ever appears in its output
-  (`tests/test_parse_export.py`).
+- The bundled script is tested with synthetic data, including checks that no private value ever appears in its
+  output (`tests/test_parse_export.py`).
 
 ## What the Passport holds
 
