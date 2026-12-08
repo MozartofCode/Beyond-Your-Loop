@@ -92,7 +92,7 @@ def card(n, artist, title, marker, change, text, listen):
 
 BRIDGE_PROMPT = "I love “Redbone” by Childish Gambino. What should I listen to next?"
 BRIDGE = [
-    '<p class="path">🧭 Childish Gambino → Bootsy’s Rubber Band → Funkadelic → Khruangbin → Altın Gün → Mdou Moctar'
+    '<p class="path">🧭 Childish Gambino → Bootsy’s Rubber Band → Funkadelic → D’Angelo → Thundercat → Hiatus Kaiyote'
     '<small>near → mid · start: “Redbone”</small></p>',
     card(1, "Bootsy’s Rubber Band", "I’d Rather Be with You", "✓ web", "era",
          "Back to 1976: the same slow, falsetto-led funk ballad. <i>Documented:</i> “Redbone” is widely reported to be "
@@ -100,17 +100,17 @@ BRIDGE = [
     card(2, "Funkadelic", "Can You Get to That", "✓ web", "vocals",
          "The single falsetto becomes a gospel-style group chorus. <i>Sounds-like:</i> the same mid-tempo P-Funk circle.",
          "The call-and-response between the lead and the backing choir."),
-    card(3, "Khruangbin", "Maria También", "✓ web", "era",
-         "Forward to 2018: the groove stays laid-back, but voices almost disappear. <i>Sounds-like:</i> a pocket as "
-         "relaxed as “Redbone”.", "The bass repeats one short figure while the guitar wanders."),
-    card(4, "Altın Gün", "Goca Dünya", "✓ web", "place/language",
-         "Same psychedelic groove; now a Turkish song. <i>Documented:</i> the band reworks Turkish folk songs and "
-         "1970s Anatolian rock.", "How the keyboard doubles the vocal melody."),
-    card(5, "Mdou Moctar", "Afrique Victime", "✓ web", "structure",
-         "Instead of a tight song, a long build that keeps climbing. <i>Sounds-like:</i> the same hypnotic rhythm "
-         "section as step 4.", "The moment the drums double up and the guitar solo takes off."),
+    card(3, "D’Angelo", "Untitled (How Does It Feel)", "✓ web", "era",
+         "Forward to 2000: back to one voice and a slow, simmering groove. <i>Documented:</i> widely described as a "
+         "tribute to Prince.", "How the falsetto stacks into layers as the song builds."),
+    card(4, "Thundercat", "Them Changes", "✓ web", "instrumentation",
+         "The bass moves to the front and plays the hook. <i>Documented:</i> built on a sample of the Isley Brothers’ "
+         "“Footsteps in the Dark”.", "The bass carrying the melody while the drums stay laid-back."),
+    card(5, "Hiatus Kaiyote", "Nakamarra", "✓ web", "rhythm",
+         "The same warm, soulful feel, but the beat shifts and stutters. <i>Documented:</i> a version with Q-Tip was "
+         "Grammy-nominated.", "How the drums move the accents around under the vocal."),
     '<p class="acts">swap 3 · make it a playlist · tell me how these landed</p>'
-    '<p class="next">↪ Say “tour of desert blues” for a 2-minute tour of where this ended.</p>',
+    '<p class="next">↪ Say “tour of neo-soul” for a 2-minute tour of where this ended.</p>',
 ]
 
 TASTE_PROMPT = "Map my taste. I listen to Arctic Monkeys, The Strokes and Tame Impala on repeat. Can’t stand country."
@@ -121,48 +121,47 @@ TASTE = [
     'with a groove.</p>'
     '<p><b class="k">Your eras.</b> Mostly 2000s and 2010s indie, with strong echoes of 1960s–70s rock.</p>',
     '<p><b class="k">Three gaps worth trying</b></p><ol class="l">'
-    '<li><b>Psychedelic rock beyond the US and UK</b> · the fuzz and haze Tame Impala draws on, from Brazil, Turkey '
-    'and beyond</li><li><b>Post-punk</b> · the wiry guitars and locked-in rhythm sections behind The Strokes</li>'
+    '<li><b>1960s psychedelic pop and rock</b> · the fuzz and haze Tame Impala draws on</li>'
+    '<li><b>Post-punk</b> · the wiry guitars and locked-in rhythm sections behind The Strokes</li>'
     '<li><b>Psychedelic funk</b> · Tame Impala’s grooves, with the bass turned up</li></ol>',
     '<p>📒 Here’s your Music Passport. Save it and attach it next time:</p>'
     '<pre>passport_version: 1\nfavorites:\n  artists: [Arctic Monkeys, The Strokes, Tame Impala]\n'
     'dislikes:\n  genres: [country]\nadventurousness: 2\ndefault_distance: near</pre>',
-    '<p class="next">↪ Want your first bridge? I’ll start from Tame Impala and take five small steps toward '
-    'psychedelic rock from outside the US and UK.</p>',
+    '<p class="next">↪ Want your first bridge? I’ll start from Tame Impala and take five small steps back toward '
+    '1960s psychedelic pop and rock.</p>',
 ]
 
-GENRE_PROMPT = "What is bossa nova, and where should I start?"
+GENRE_PROMPT = "What is neo-soul, and where should I start?"
 GENRE = [
-    '<h3>Bossa nova <small>· a 2-minute tour</small></h3>',
-    '<p><b class="k">Where it came from.</b> Rio de Janeiro in the late 1950s, when young musicians slowed samba '
-    'down, softened it, and mixed in the cool harmonies of American jazz. Sources differ on the first record: many '
-    'point to João Gilberto’s 1958 “Chega de Saudade”, others to Elizeth Cardoso’s version that year.</p>'
-    '<p><b class="k">Key artists.</b> João Gilberto, Antônio Carlos Jobim, Astrud Gilberto, Stan Getz.</p>',
+    '<h3>Neo-soul <small>· a 2-minute tour</small></h3>',
+    '<p><b class="k">Where it came from.</b> The US in the mid-1990s, when young singers brought back the warmth of '
+    '1970s soul and mixed in the beats of hip-hop. Sources differ on the starting point: many point to D’Angelo’s '
+    '1995 <i>Brown Sugar</i>, others to Erykah Badu’s 1997 <i>Baduizm</i>.</p>'
+    '<p><b class="k">Key artists.</b> D’Angelo, Erykah Badu, Maxwell, Jill Scott, Lauryn Hill.</p>',
     '<p><b class="k">Start here, easiest → hardest</b></p>'
-    '<div class="card c1"><h4>1 · Stan Getz &amp; João Gilberto — “Corcovado” <span class="m">· ✓ web</span></h4>'
-    '<p>Why first: soft, slow and gorgeous. <span class="lf">🎧 How quietly everyone plays.</span></p></div>'
-    '<div class="card c3"><h4>2 · João Gilberto — “Chega de Saudade” <span class="m">· ✓ web</span></h4>'
-    '<p>Why next: the song where the style clicked. <span class="lf">🎧 The guitar’s offbeat “stutter”.</span></p></div>'
-    '<div class="card c5"><h4>3 · Antônio Carlos Jobim — “Wave” <span class="m">· ✓ web</span></h4>'
-    '<p>The deep end: orchestral and harmonically rich. <span class="lf">🎧 Chords sliding under a simple melody.'
+    '<div class="card c1"><h4>1 · Jill Scott — “A Long Walk” <span class="m">· ✓ web</span></h4>'
+    '<p>Why first: warm, easy and melodic. <span class="lf">🎧 The bass and the voice swaying together.</span></p></div>'
+    '<div class="card c3"><h4>2 · Maxwell — “Ascension (Don’t Ever Wonder)” <span class="m">· ✓ web</span></h4>'
+    '<p>Why next: smooth, with more layers. <span class="lf">🎧 Falsetto over a bubbling bassline.</span></p></div>'
+    '<div class="card c5"><h4>3 · Erykah Badu — “Didn’t Cha Know” <span class="m">· ✓ web</span></h4>'
+    '<p>The deep end: a loose J Dilla beat. <span class="lf">🎧 Drums that drag just behind the beat.'
     '</span></p></div>',
-    '<p><b class="k">Neighbors</b> samba · cool jazz · MPB</p>'
+    '<p><b class="k">Neighbors</b> classic soul · hip-hop · jazz</p>'
     '<p class="next">↪ Want one album a week from this corner of music? Say “start my weekly dig”.</p>',
 ]
 
-DIG_PROMPT = ("📎 music-passport.md  ·  My weekly dig. The Gal Costa album was mixed. I loved the first half, "
-              "but the noisier tracks lost me.")
+DIG_PROMPT = ("📎 music-passport.md  ·  My weekly dig. The Funkadelic album was mixed. I loved the shorter songs, "
+              "but the long guitar jams lost me.")
 DIG = [
-    '<p>Thanks, that’s really useful. “Loved the first half, lost me on the noisy ones” tells me a lot.</p>',
-    '<h3>💿 This week’s dig: Arthur Verocai — <i>Arthur Verocai</i> (1972) <small>· ✓ web</small></h3>'
-    '<p>You loved the warm, groovy side of Gal Costa, and this keeps that and leaves out the noise. A Brazilian '
-    'record that mixes soul, jazz and MPB with lush strings and a deep rhythm section. It sold little at the time and '
-    'was later rediscovered by crate-diggers and hip-hop producers. About half an hour, so easy to play start to '
-    'finish.</p>',
+    '<p>Thanks, that’s really useful. “Loved the short songs, lost me on the long jams” tells me a lot.</p>',
+    '<h3>💿 This week’s dig: Shuggie Otis — <i>Inspiration Information</i> (1974) <small>· ✓ web</small></h3>'
+    '<p>You loved the warm, groovy side of Funkadelic, and this keeps that and leaves out the long jams. A soul record '
+    'with a hazy, psychedelic glow, and Otis played most of the instruments himself. It sold little at the time and '
+    'found a new audience when it was reissued in 2001. Well under an hour, so easy to play start to finish.</p>',
     '<p><b class="k">Two questions to listen with</b></p><ol class="l">'
-    '<li>What do the strings add on the first track: sweetness, tension, or something else?</li>'
+    '<li>What does the organ add on the title track: warmth, haze, or something else?</li>'
     '<li>Which song felt closest to Tame Impala’s hazy grooves?</li></ol>',
-    '<p class="pass">📒 Updated Passport: Gal Costa saved as <i>mixed</i>, Arthur Verocai is your current dig.</p>'
+    '<p class="pass">📒 Updated Passport: Funkadelic saved as <i>mixed</i>, Shuggie Otis is your current dig.</p>'
     '<p class="next">↪ Want a bridge from this album to something new? Just say “bridge from it”.</p>',
 ]
 

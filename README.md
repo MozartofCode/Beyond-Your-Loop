@@ -32,10 +32,10 @@ One skill per job. Click a picture to see it full size.
 <table>
   <tr>
     <td width="50%" valign="top"><b>🗺️ taste-map</b>: who you are musically, and your Passport<br><img src="docs/assets/skill-taste-map.png" alt="taste-map example: a plain-language taste profile, three gaps worth trying and a Music Passport"></td>
-    <td width="50%" valign="top"><b>🧭 bridge</b>: five small steps out from a song you love<br><img src="docs/assets/skill-bridge.png" alt="bridge example: five cards from Redbone to Mdou Moctar, each with what changes and what to listen for"></td>
+    <td width="50%" valign="top"><b>🧭 bridge</b>: five small steps out from a song you love<br><img src="docs/assets/skill-bridge.png" alt="bridge example: five cards from Redbone to Hiatus Kaiyote, each with what changes and what to listen for"></td>
   </tr>
   <tr>
-    <td width="50%" valign="top"><b>📚 genre-guide</b>: a two-minute tour of any genre<br><img src="docs/assets/skill-genre-guide.png" alt="genre-guide example: a bossa nova tour with origins, key artists and three entry tracks"></td>
+    <td width="50%" valign="top"><b>📚 genre-guide</b>: a two-minute tour of any genre<br><img src="docs/assets/skill-genre-guide.png" alt="genre-guide example: a neo-soul tour with origins, key artists and three entry tracks"></td>
     <td width="50%" valign="top"><b>💿 weekly-dig</b>: one album a week that learns from your reactions<br><img src="docs/assets/skill-weekly-dig.png" alt="weekly-dig example: a reaction to last week's album shapes this week's pick and two questions"></td>
   </tr>
 </table>
@@ -49,7 +49,7 @@ One skill per job. Click a picture to see it full size.
 | --- | --- | --- |
 | 🗺️ **taste-map** | *"Map my taste"* (name a few artists, or upload your Spotify data export) | A plain-language taste profile, three gaps worth trying, and your Music Passport |
 | 🧭 **bridge** | *"I love 'Redbone'. What should I listen to next?"* or *"Why do I love 'Redbone'?"* | Five tracks, one change at a time, each with why it connects and what to listen for. Or a short breakdown of what makes a song work, then a bridge that keeps that quality |
-| 📚 **genre-guide** | *"What is bossa nova? Where do I start?"* | A two-minute tour: origins, key artists, three entry tracks from easiest to hardest |
+| 📚 **genre-guide** | *"What is neo-soul? Where do I start?"* | A two-minute tour: origins, key artists, three entry tracks from easiest to hardest |
 | 💿 **weekly-dig** | *"My weekly dig"* | One album a week with context and two questions; next time, your reaction shapes the next pick |
 
 They hand off to each other: **taste-map → bridge → genre-guide → weekly-dig → bridge**.

@@ -37,16 +37,16 @@ dislikes:
     - screamed vocals
 taste_summary: Guitar-led indie from the 2000s and 2010s, with a soft spot for hazy, psychedelic production.
 gaps:
-  - area: 1960s–70s psychedelic rock outside the US and UK
+  - area: 1960s psychedelic pop and rock
     why: Same fuzzy guitars and hazy production as Tame Impala
   - area: post-punk
     why: The tight, driving rhythm sections behind The Strokes
 recommended:
-  - track: Khruangbin – Maria También
+  - track: Thundercat – Them Changes
     date: 2026-11-27
     skill: bridge
     reaction: loved
-  - track: Altın Gün – Goca Dünya
+  - track: Hiatus Kaiyote – Nakamarra
     date: 2026-11-27
     skill: bridge
     reaction: liked

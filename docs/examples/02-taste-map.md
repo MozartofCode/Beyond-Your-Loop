@@ -25,8 +25,8 @@ always with a groove.
 **How you listen.** You know what you love and come back to it. That's a great base for small, confident steps.
 
 **Three gaps worth trying**
-1. **1960s–70s psychedelic rock beyond the US and UK** · the fuzzy guitars and haze Tame Impala draws on, from
-   Brazil, Turkey and beyond
+1. **1960s psychedelic pop and rock** · the fuzzy guitars and haze Tame Impala draws on, from the late-'60s
+   studio experiments that inspired it
 2. **Post-punk** · the wiry guitars and locked-in rhythm sections behind The Strokes' sound
 3. **Psychedelic funk** · Tame Impala's grooves, with the bass turned up
 
@@ -51,5 +51,5 @@ default_distance: near
 
 *(The full file is in [music-passport.md](music-passport.md).)*
 
-↪ Want your first bridge? I'll start from Tame Impala and take five small steps toward psychedelic rock from
-outside the US and UK.
+↪ Want your first bridge? I'll start from Tame Impala and take five small steps back toward 1960s
+psychedelic pop and rock.

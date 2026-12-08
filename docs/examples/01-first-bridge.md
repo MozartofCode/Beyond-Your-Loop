@@ -9,7 +9,7 @@
 
 **Claude:**
 
-🧭 Childish Gambino → Bootsy's Rubber Band → Funkadelic → Khruangbin → Altın Gün → Mdou Moctar
+🧭 Childish Gambino → Bootsy's Rubber Band → Funkadelic → D'Angelo → Thundercat → Hiatus Kaiyote
    near → mid · start: "Redbone"
 
 **1 · Bootsy's Rubber Band — "I'd Rather Be with You"** · ✓ web
@@ -20,23 +20,23 @@ Changes: *era*. Back to 1976: the same slow, falsetto-led funk ballad. *Document
 Changes: *vocals*. The single falsetto becomes a gospel-style group chorus. *Sounds-like:* the same mid-tempo P-Funk circle (Bootsy later joined it), with an acoustic, church-like feel.
 🎧 The call-and-response between the lead and the backing choir.
 
-**3 · Khruangbin — "Maria También"** · ✓ web
-Changes: *era*. Forward to 2018: the groove stays laid-back, but voices almost disappear. *Sounds-like:* a bass-and-drums pocket as relaxed as "Redbone", with guitar taking the melody.
-🎧 The bass repeats one short figure while the guitar wanders.
+**3 · D'Angelo — "Untitled (How Does It Feel)"** · ✓ web
+Changes: *era*. Forward to 2000: back to one voice and a slow, simmering groove. *Documented:* widely described as a tribute to Prince [Wikipedia].
+🎧 How the falsetto stacks into layers as the song builds.
 
-**4 · Altın Gün — "Goca Dünya"** · ✓ web
-Changes: *place/language*. Same psychedelic groove; now a Turkish song with saz-like lines. *Documented:* the band reworks Turkish folk songs and 1970s Anatolian rock [Grammy.com interview].
-🎧 How the keyboard doubles the vocal melody.
+**4 · Thundercat — "Them Changes"** · ✓ web
+Changes: *instrumentation*. The bass moves to the front and plays the hook. *Documented:* built on a sample of the Isley Brothers' "Footsteps in the Dark" [WhoSampled].
+🎧 The bass carrying the melody while the drums stay laid-back.
 
-**5 · Mdou Moctar — "Afrique Victime"** · ✓ web
-Changes: *structure*. Instead of a tight song, a long build that keeps climbing. *Sounds-like:* the same hypnotic, repeating rhythm section as step 4, with guitar as the main voice.
-🎧 The moment the drums double up and the guitar solo takes off.
+**5 · Hiatus Kaiyote — "Nakamarra"** · ✓ web
+Changes: *rhythm*. The same warm, soulful feel, but the beat shifts and stutters. *Documented:* a version with Q-Tip was nominated for a Grammy for Best R&B Performance [Grammy.com].
+🎧 How the drums move the accents around under the vocal.
 
 *swap 3 · make it a playlist · tell me how these landed*
 
 📒 Want me to start a Music Passport so next time I remember what you liked?
 
-↪ Say "tour of desert blues" for a 2-minute tour of where this ended.
+↪ Say "tour of neo-soul" for a 2-minute tour of where this ended.
 
 ---
 
@@ -50,11 +50,11 @@ Changes: *structure*. Instead of a tight song, a long build that keeps climbing.
    https://open.spotify.com/search/Bootsy%27s%20Rubber%20Band%20I%27d%20Rather%20Be%20with%20You
 2. Funkadelic — "Can You Get to That"
    https://open.spotify.com/search/Funkadelic%20Can%20You%20Get%20to%20That
-3. Khruangbin — "Maria También"
-   https://open.spotify.com/search/Khruangbin%20Maria%20Tambi%C3%A9n
-4. Altın Gün — "Goca Dünya"
-   https://open.spotify.com/search/Alt%C4%B1n%20G%C3%BCn%20Goca%20D%C3%BCnya
-5. Mdou Moctar — "Afrique Victime"
-   https://open.spotify.com/search/Mdou%20Moctar%20Afrique%20Victime
+3. D'Angelo — "Untitled (How Does It Feel)"
+   https://open.spotify.com/search/D%27Angelo%20Untitled%20How%20Does%20It%20Feel
+4. Thundercat — "Them Changes"
+   https://open.spotify.com/search/Thundercat%20Them%20Changes
+5. Hiatus Kaiyote — "Nakamarra"
+   https://open.spotify.com/search/Hiatus%20Kaiyote%20Nakamarra
 
 These links open Spotify's search in your browser or app. Each artist and title also works on any other service.

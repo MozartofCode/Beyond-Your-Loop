@@ -5,35 +5,33 @@ Passport and never asks for favorites again. Albums were checked to exist (Decem
 
 ---
 
-**You:** *(attaches music-passport.md)* My weekly dig. The Gal Costa album was mixed. I loved the first half, but
-the noisier tracks lost me.
+**You:** *(attaches music-passport.md)* My weekly dig. The Funkadelic album was mixed. I loved the shorter songs,
+but the long guitar jams lost me.
 
-**Claude:** Thanks, that's really useful. "Loved the first half, lost me on the noisy ones" tells me a lot. I've
-noted it, and I'll offer it again in a couple of months in case it lands differently on a second listen.
+**Claude:** Thanks, that's really useful. "Loved the short songs, lost me on the long jams" tells me a lot.
 
-💿 **This week's dig: Arthur Verocai — *Arthur Verocai* (1972)** · ✓ web
-You loved the warm, groovy side of Gal Costa, and this keeps that and leaves out the noise. It's a Brazilian
-record from 1972 that mixes soul, jazz and MPB with lush strings and a deep rhythm section. It sold little at the time and was
-later rediscovered by crate-diggers and hip-hop producers. At about half an hour, it's an easy one to play start
-to finish.
+💿 **This week's dig: Shuggie Otis — *Inspiration Information* (1974)** · ✓ web
+You loved the warm, groovy side of Funkadelic, and this keeps that and leaves out the long jams. It's a soul record
+with a hazy, psychedelic glow, and Otis played most of the instruments himself. It sold little at the time and
+found a new audience when it was reissued in 2001. At well under an hour, it's an easy one to play start to finish.
 
 Two questions to listen with:
-1. What do the strings add on the first track: sweetness, tension, or something else?
+1. What does the organ add on the title track: warmth, haze, or something else?
 2. Which song felt closest to Tame Impala's hazy grooves?
 
-📒 Updated Passport: Gal Costa saved as *mixed*, Arthur Verocai is your current dig.
+📒 Updated Passport: Funkadelic saved as *mixed*, Shuggie Otis is your current dig.
 
 ```yaml
 digs:
-  - album: Gal Costa – Gal Costa
+  - album: Funkadelic – Maggot Brain
     week_of: 2026-11-27
     reaction: mixed
-    notes: loved the first half, the noisy tracks lost me
+    notes: loved the shorter songs, the long guitar jams lost me
 current_dig:
-  album: Arthur Verocai – Arthur Verocai
+  album: Shuggie Otis – Inspiration Information
   assigned: 2026-12-05
   questions:
-    - "What do the strings add on the first track: sweetness, tension, or something else?"
+    - "What does the organ add on the title track: warmth, haze, or something else?"
     - Which song felt closest to Tame Impala's hazy grooves?
 ```
 
