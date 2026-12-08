@@ -23,7 +23,7 @@ data, payments, search queries, inferences, voice input).
 - Account data: `StreamingHistory_music_*.json`, `StreamingHistory_podcast_*.json` (older: `StreamingHistory*.json`),
   with `endTime`, `artistName`, `trackName`, `msPlayed`. Also `YourLibrary.json`.
 - **Private fields:** `ip_addr`, `ip_addr_decrypted`, `user_agent_decrypted`, `username`, `conn_country`,
-  `platform`. Drop them as you read each row. Never print, store or mention their values; only note that they were
+  `platform`, `offline_timestamp`. Drop them as you read each row. Never print, store or mention their values; only note that they were
   present and left out.
 
 ## What to compute
