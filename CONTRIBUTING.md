@@ -16,7 +16,9 @@ Thanks for helping people hear further. Bug reports, ideas and pull requests are
 .claude-plugin/        plugin.json + marketplace.json
 skills/<name>/         SKILL.md, references/, scripts/: each skill works when uploaded alone
 shared/                SOURCE OF TRUTH for files copied into every skill (schema, rules, style, passport.py)
-tools/                 sync_shared.py, lint_skills.py, build_zips.py, run_evals.sh, make_media.py
+shared/directory/      directory-edition README and script-free export guide
+directory/             GENERATED script-free edition for Anthropic's plugin directory (never edit by hand)
+tools/                 sync_shared.py, lint_skills.py, build_zips.py, build_directory.py, run_evals.sh, make_media.py
 tests/                 unittest suite + synthetic fixtures
 evals/                 claude plugin eval cases (one folder per case)
 docs/                  examples, testing guide, spike notes, banner, README pictures and GIF
@@ -72,6 +74,14 @@ treating it as a bug.
 
 Standard library only, Python 3.9+, friendly error messages (no tracebacks for user mistakes), and tests with
 synthetic fixtures. Regenerate fixtures with `python tests/fixtures/build_fixtures.py`.
+
+## Directory edition
+
+Anthropic's plugin directory accepts only Markdown, text, JSON, YAML and images from organizations that aren't
+Verified, so `directory/beyond-your-loop/` is a script-free copy of the plugin: Claude reads exports with its own
+code, following `shared/directory/export-formats.md`, and edits the Passport as text. After changing any skill, run
+`python tools/build_directory.py` and commit the result (CI runs it with `--check`). If a rewrite in
+`tools/build_directory.py` no longer matches the skill text, the build stops and names it.
 
 ## README pictures
 

@@ -1,8 +1,13 @@
 # Directory submission checklist
 
 Anthropic's plugin directory is the public listing in the Claude apps. Submissions go through
-**claude.ai/directory/manage** (a paid plan is required). Each version is validated automatically and
-security-scanned, and new listings are reviewed by a person. Self-hosted install via
+**claude.ai/directory/manage** (a paid plan is required).
+
+**Submit the `directory/beyond-your-loop` folder, not the repository root.** The directory accepts only Markdown,
+text, JSON, YAML and images from organizations that aren't Verified, so the root (with its Python scripts, tests and
+tools) is refused. `python tools/build_directory.py --check` confirms the folder is current and follows those rules.
+
+Each version is validated automatically and security-scanned, and new listings are reviewed by a person. Self-hosted install via
 `MozartofCode/Beyond-Your-Loop` keeps working either way.
 
 ## Before submitting

@@ -28,3 +28,5 @@ jobs:
       - name: Skill lint
         if: hashFiles('tools/lint_skills.py') != ''
         run: python tools/lint_skills.py
+      - name: Directory edition up to date
+        run: python tools/build_directory.py --check

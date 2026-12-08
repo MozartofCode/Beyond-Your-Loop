@@ -1,0 +1,21 @@
+{
+  "name": "beyond-your-loop",
+  "displayName": "Beyond Your Loop",
+  "version": "1.0.0",
+  "description": "Grow your music taste one small step at a time. Bridges from songs you love to new music, with why each pick connects and one thing to listen for.",
+  "icon": ".claude-plugin/icon.png",
+  "author": {
+    "name": "Bertan Berker"
+  },
+  "license": "MIT",
+  "homepage": "https://github.com/MozartofCode/Beyond-Your-Loop",
+  "repository": "https://github.com/MozartofCode/Beyond-Your-Loop",
+  "keywords": [
+    "music",
+    "discovery",
+    "recommendations",
+    "listening",
+    "genres",
+    "learning"
+  ]
+}
