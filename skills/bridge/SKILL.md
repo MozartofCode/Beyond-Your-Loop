@@ -1,6 +1,6 @@
 ---
 name: bridge
-description: Recommends 5 tracks stepping from a song or artist you like toward new music, one change at a time, with why and what to listen for. Use for "what should I listen to next".
+description: Recommends 5 tracks stepping from a song you like toward new music, one change at a time, or explains why you love a song. Use for "what should I listen to next" or "why do I love this".
 license: MIT
 metadata:
   version: "1.0.0"
@@ -17,12 +17,16 @@ connects, and gives **one thing to listen for**. The explanations are the produc
 Code):
 - Always: `references/recommendation-rules.md` and `references/output-style.md`.
 - First bridge in the chat: `references/bridge-method.md`.
+- They ask why they love a song, or what makes it work: `references/song-breakdown.md`.
 - Spotify tools present, or they want a playlist or list: `references/connector-playbook.md`.
 - A Passport attached, or they want one: `references/passport-schema.md`.
 
 Don't reread a file you've already read in this chat.
 
 ## Flow
+
+**"Why do I love \<song\>?"** Follow `song-breakdown.md` instead of steps 1–4: a short breakdown of what makes the
+song work, the quality they probably love, and an offer to bridge from it while keeping that quality.
 
 1. **Start point, fast.**
    - A Passport (attached, or from earlier in this chat): use its latest yaml; use favorites, dislikes,

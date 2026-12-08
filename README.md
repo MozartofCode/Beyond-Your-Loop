@@ -40,7 +40,7 @@ See full example conversations in [`docs/examples/`](docs/examples).
 | Skill | Say something like… | You get |
 | --- | --- | --- |
 | 🗺️ **taste-map** | *"Map my taste"* (name a few artists, or upload your Spotify data export) | A plain-language taste profile, three gaps worth trying, and your Music Passport |
-| 🧭 **bridge** | *"I love 'Redbone'. What should I listen to next?"* | Five tracks, one change at a time, each with why it connects and what to listen for |
+| 🧭 **bridge** | *"I love 'Redbone'. What should I listen to next?"* or *"Why do I love 'Redbone'?"* | Five tracks, one change at a time, each with why it connects and what to listen for. Or a short breakdown of what makes a song work, then a bridge that keeps that quality |
 | 📚 **genre-guide** | *"What is bossa nova? Where do I start?"* | A two-minute tour: origins, key artists, three entry tracks from easiest to hardest |
 | 💿 **weekly-dig** | *"My weekly dig"* | One album a week with context and two questions; next time, your reaction shapes the next pick |
 

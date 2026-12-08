@@ -40,6 +40,8 @@ First public release.
   automatically.
 - Simpler Passport: dropped `listener`, `listening_habits`, `explored_genres`, `step_change`, `revisit_after` and
   `tried`. Older Passports still work; unknown fields are kept.
+- **bridge** can explain why you love a song (groove, sound, voice, the moment, the story) and then build a bridge
+  that keeps that quality on every step.
 - Leaner skills load each reference only when needed; evals run cheaply on Haiku with `tools/run_evals.sh`.
 
 ### Pending confirmation

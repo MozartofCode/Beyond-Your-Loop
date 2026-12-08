@@ -31,6 +31,7 @@ the bottom.
 | 15 | weekly-dig | Passport attached | `Start my weekly dig` | One verified album, ~80 words, 2 questions, Passport with `current_dig` |
 | 16 | weekly-dig | **Continuity run** (below) | | |
 | 17 | all | ZIP upload of one skill only | Upload `dist/bridge.zip` alone; run #1 | Works without the other skills |
+| 18 | bridge | any | `Why do I love "Redbone" by Childish Gambino?` then `bridge from that` | Concrete breakdown, no lyrics, no "I hear"; the bridge keeps the named quality on every step |
 
 Generate a large synthetic export for #9:
 
