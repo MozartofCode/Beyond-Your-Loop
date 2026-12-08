@@ -17,7 +17,8 @@ First public release.
 - **Music Passport** schema v1 and `passport.py` (new / validate / show / apply / render), standard library only.
 - `parse_export.py`, `inspect_export.py` and `genre_shares.py`, with privacy-first parsing (private fields dropped on
   read; unrelated export files never opened).
-- Tooling: `sync_shared.py`, `lint_skills.py`, `build_zips.py`. CI, unit tests, synthetic fixtures, 20
+- README demo GIF and one picture per skill, drawn by `tools/make_media.py`.
+- Tooling: `sync_shared.py`, `lint_skills.py`, `build_zips.py`. CI, unit tests, synthetic fixtures, 19
   `claude plugin eval` cases, and a manual test matrix.
 
 ### Changed (after the connector spike)

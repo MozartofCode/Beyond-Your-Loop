@@ -23,17 +23,25 @@ It is not another playlist generator. The explanations are the point.
 
 ## What it looks like
 
-```
-🧭 Childish Gambino → Bootsy's Rubber Band → Funkadelic → Khruangbin → Altın Gün → Mdou Moctar
-   near → mid · start: "Redbone"
+<p align="center">
+  <img src="docs/assets/demo.gif" alt="A chat: someone asks what to listen to after Redbone, and five cards appear, each changing one thing and naming what to listen for." width="720">
+</p>
 
-**1 · Bootsy's Rubber Band — "I'd Rather Be with You"** · ✓ Spotify
-Changes: *era*. Back to 1976: the same slow, falsetto-led funk. *Documented:* "Redbone" is widely reported to be built on this song.
-🎧 The bass slides between notes under the vocal.
-…
-```
+One skill per job. Click a picture to see it full size.
 
-See full example conversations in [`docs/examples/`](docs/examples).
+<table>
+  <tr>
+    <td width="50%" valign="top"><b>🗺️ taste-map</b>: who you are musically, and your Passport<br><img src="docs/assets/skill-taste-map.png" alt="taste-map example: a plain-language taste profile, three gaps worth trying and a Music Passport"></td>
+    <td width="50%" valign="top"><b>🧭 bridge</b>: five small steps out from a song you love<br><img src="docs/assets/skill-bridge.png" alt="bridge example: five cards from Redbone to Mdou Moctar, each with what changes and what to listen for"></td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><b>📚 genre-guide</b>: a two-minute tour of any genre<br><img src="docs/assets/skill-genre-guide.png" alt="genre-guide example: a bossa nova tour with origins, key artists and three entry tracks"></td>
+    <td width="50%" valign="top"><b>💿 weekly-dig</b>: one album a week that learns from your reactions<br><img src="docs/assets/skill-weekly-dig.png" alt="weekly-dig example: a reaction to last week's album shapes this week's pick and two questions"></td>
+  </tr>
+</table>
+
+<sub>These pictures are illustrations of the answer format, drawn from the
+[example conversations](docs/examples). Real answers vary from chat to chat.</sub>
 
 ## The four skills
 
@@ -78,8 +86,8 @@ On older versions: `/plugin marketplace add MozartofCode/Beyond-Your-Loop`, then
 
 ### Option 3: Upload single skills
 
-1. Download the skill ZIPs from the [latest release](https://github.com/MozartofCode/Beyond-Your-Loop/releases), or
-   build them with `python tools/build_zips.py`.
+1. Build the skill ZIPs with `python tools/build_zips.py` (they land in `dist/`), or download them from the
+   [releases page](https://github.com/MozartofCode/Beyond-Your-Loop/releases) once a release is published.
 2. In claude.ai's **Plugins** (or **Customize**) page, upload a skill ZIP such as `bridge.zip`. Each skill works on
    its own.
 3. Make sure **Create and edit files** is on (Settings → Capabilities).

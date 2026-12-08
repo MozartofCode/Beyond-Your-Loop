@@ -16,10 +16,10 @@ Thanks for helping people hear further. Bug reports, ideas and pull requests are
 .claude-plugin/        plugin.json + marketplace.json
 skills/<name>/         SKILL.md, references/, scripts/: each skill works when uploaded alone
 shared/                SOURCE OF TRUTH for files copied into every skill (schema, rules, style, passport.py)
-tools/                 sync_shared.py, lint_skills.py, build_zips.py
+tools/                 sync_shared.py, lint_skills.py, build_zips.py, run_evals.sh, make_media.py
 tests/                 unittest suite + synthetic fixtures
 evals/                 claude plugin eval cases (one folder per case)
-docs/                  examples, testing guide, spike notes, banner
+docs/                  examples, testing guide, spike notes, banner, README pictures and GIF
 ```
 
 **Never edit the copies** in `skills/*/references/{passport-schema,recommendation-rules,output-style,connector-playbook}.md`
@@ -72,6 +72,11 @@ treating it as a bug.
 
 Standard library only, Python 3.9+, friendly error messages (no tracebacks for user mistakes), and tests with
 synthetic fixtures. Regenerate fixtures with `python tests/fixtures/build_fixtures.py`.
+
+## README pictures
+
+`python tools/make_media.py` redraws `docs/assets/skill-*.png` and `docs/assets/demo.gif` from the example
+answers inside the script. It needs Google Chrome and ffmpeg. Update the text there if the answer format changes.
 
 ## Releasing
 
