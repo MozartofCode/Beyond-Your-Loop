@@ -6,9 +6,9 @@ allowed_tools: [Skill, Read, Write, Bash, WebSearch, WebFetch]
 
 Bridge from my Passport please.
 
-# 🎧 Music Passport · Sam
+# 🎧 Music Passport
 
-*Beyond Your Loop · schema v1 · updated 2026-11-27*
+*Beyond Your Loop · schema v2 · updated 2026-11-27*
 
 Guitar-led indie from the 2000s and 2010s, with a soft spot for hazy, psychedelic production.
 
@@ -16,21 +16,14 @@ Guitar-led indie from the 2000s and 2010s, with a soft spot for hazy, psychedeli
 - **Steering clear of:** country, screamed vocals
 - **Adventurousness:** ●●○○○ (2/5) · default distance: near
 - **This week's dig:** none yet
-- **So far:** 2 tracks recommended · 0 albums dug · 0 genres explored
+- **So far:** 2 tracks recommended · 0 albums dug
 
 > **Keep this file.** Next time, attach it (or paste it) at the start of a chat and Claude picks up where you
 > left off. You can edit anything — just keep the yaml block below intact.
 
 ```yaml
 passport_version: 2
-future_field: keep me
 updated: 2026-11-27
-listener:
-  nickname: Sam
-  languages_ok: []
-  spotify:
-    connected: "yes"
-    premium: "no"
 adventurousness: 2
 default_distance: near
 favorites:
@@ -51,27 +44,22 @@ dislikes:
   traits:
     - screamed vocals
 taste_summary: Guitar-led indie from the 2000s and 2010s, with a soft spot for hazy, psychedelic production.
-listening_habits: {}
 gaps:
   - area: 1960s–70s psychedelic rock outside the US and UK
     why: Same fuzzy guitars and hazy production as Tame Impala
-    tried: false
   - area: post-punk
     why: The tight, driving rhythm sections behind The Strokes
-    tried: false
-explored_genres: []
 recommended:
   - track: Khruangbin – Maria También
     date: 2026-11-27
     skill: bridge
-    step_change: instrumentation
     reaction: loved
   - track: Altın Gün – Goca Dünya
     date: 2026-11-27
     skill: bridge
-    step_change: place/language
     reaction: liked
 digs: []
 current_dig: null
 heard_artists: []
+future_field: keep me
 ```

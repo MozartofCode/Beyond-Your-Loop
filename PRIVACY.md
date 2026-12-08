@@ -8,7 +8,6 @@ database, no analytics and no API keys**. The plugin's authors never see your da
 | Data | When | Where it's processed | What reaches the conversation |
 | --- | --- | --- | --- |
 | Artists and songs you type | Always | In your chat | What you typed |
-| Screenshots (e.g. Spotify Wrapped) | If you upload them | Claude reads the image | A transcription of what's printed, which you confirm |
 | Spotify data export (ZIP or JSON) | If you upload it | A script in Claude's **code sandbox** ("Create and edit files") | A short summary of counts (top artists, hours, years, skip rate). Never your raw history |
 | Spotify connector | If you've connected it | Spotify's connector, called by Claude | Search results for tracks Claude checks; your recent or top music **only if you ask**; playlists you ask for |
 | Your Music Passport | If you attach or paste it | In your chat | Its contents (taste only) |

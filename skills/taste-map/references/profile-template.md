@@ -4,7 +4,7 @@ Write it like a thoughtful friend who has looked at their music: specific, warm,
 layout rules (`output-style.md`). The section headings below can be shown as bold labels.
 
 ```
-**Your taste map** · <source: "from the artists you told me" / "from your Wrapped 2025" / "from 4 years of listening (2021–2025)">
+**Your taste map** · <source: "from the artists you told me" / "from 4 years of listening (2021–2025)">
 
 **Your core.** <2–3 sentences: the artists and sounds at the centre, with script numbers where available:
 "Tame Impala and Khruangbin alone are 18% of your plays.">
@@ -15,7 +15,7 @@ layout rules (`output-style.md`). The section headings below can be shown as bol
 - repeat vs explore ("38% of your plays come from your top 10 artists; you found about 6 new artists a month")
 - skips, if the data has them ("you rarely skip Sade; you skip a lot of what shuffle brings in")
 - time of day (UTC, mention it may be off by your timezone)
-Typed or screenshot input: describe in words only, or skip.>
+Typed input: describe in words only, or skip.>
 
 **Three gaps worth trying**
 1. **<Gap>** · <why it connects to what they love, in one sentence>
@@ -27,8 +27,7 @@ Typed or screenshot input: describe in words only, or skip.>
 
 - Connected: each one names a musical link to their core (a shared groove, instrument, producer, scene or era).
 - Specific enough to act on: "1970s Anatolian psych rock", not "world music".
-- Varied: ideally one older era, one different place or language, one different structure or mood. Only when it
-  fits.
+- Varied: ideally one older era, one different place, one different structure or mood. Only when it fits.
 - Not their dislikes, and not genres they clearly already know well.
 
 ## Phrases to use and avoid

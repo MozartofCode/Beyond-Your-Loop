@@ -3,7 +3,6 @@
 | Path | Best for | Needs | What you can say |
 | --- | --- | --- | --- |
 | **Typed** | Everyone; the fastest first win | Nothing | Favorites, dislikes, adventurousness |
-| **Screenshots** | People with Wrapped or top-list screenshots | Image upload | Only what's printed: names, ranks, any minutes shown |
 | **Account data** | About the last year | Create and edit files on; Spotify's emailed ZIP | Counts, hours, top lists, time of day, library |
 | **Extended history** | Every year since they joined | Create and edit files on; Spotify's emailed ZIP | All of the above plus skips, years, first-heard |
 
@@ -27,7 +26,7 @@ follow-up for distance at the end:
 
 ## Partial information
 
-- Only 2–3 artists? That's enough to start. Say you'll learn more as they react.
+- Only one or two artists? Ask for a couple more; three is enough to start.
 - Only genres ("I like rock")? Ask for one or two artists or songs within it. Genres are too broad to bridge from.
 - Only songs they dislike? Ask for one they like. You need at least one starting point.
 - They mention an artist you can't find? Verify it with one search (`recommendation-rules.md` §2). Never invent who it is.

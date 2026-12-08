@@ -16,8 +16,9 @@ Anatolian psych / Tuareg guitar · EDM → French house / ambient techno / gqom.
 
 ## Cards
 
-`Changes:` says what changes *and* what stays. `Why it connects:` is one sentence, Documented (with a source) or
-Sounds-like. 🎧 is specific and audible, with a rough moment if it helps ("around 2:00 the drums drop out").
+Line 2 says what changes *and* what stays, then the link in one clause, *Documented:* (with a source) or
+*Sounds-like:*. The 🎧 line is specific and audible, with a rough moment if it helps ("around 2:00 the drums drop
+out").
 
 ## Swaps
 

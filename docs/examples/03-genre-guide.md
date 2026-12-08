@@ -36,6 +36,6 @@ Gilberto (the voice the world heard first), Stan Getz (the American saxophonist 
 
 **Neighbors** samba (its root), cool jazz (its harmonic cousin), MPB (where Brazilian song went next)
 
-*go deeper · different entry tracks · bridge from one of these*
+*different entry tracks · bridge from one of these*
 
 ↪ Want one album a week from this corner of music? Say "start my weekly dig".

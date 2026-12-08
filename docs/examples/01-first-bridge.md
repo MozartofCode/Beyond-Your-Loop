@@ -7,43 +7,36 @@
 
 **You:** I love "Redbone" by Childish Gambino. What should I listen to next?
 
-**Claude:** Let's start from "Redbone" and walk back into the funk it grew from, then out across the world. Each step
-changes one thing.
+**Claude:**
 
 🧭 Childish Gambino → Bootsy's Rubber Band → Funkadelic → Khruangbin → Altın Gün → Mdou Moctar
-   near → mid · start: "Redbone" · changes: era, vocals, era, place/language, structure
+   near → mid · start: "Redbone"
 
 **1 · Bootsy's Rubber Band — "I'd Rather Be with You"** · ✓ web
-Changes: *era*. Back to 1976: the same slow, falsetto-led funk ballad.
-Why it connects: Documented: "Redbone" is widely reported to be based on this song [Wikipedia; Uproxx].
-🎧 Listen for: the bass sliding between notes under the vocal.
+Changes: *era*. Back to 1976: the same slow, falsetto-led funk ballad. *Documented:* "Redbone" is widely reported to be based on this song [Wikipedia; Uproxx].
+🎧 The bass slides between notes under the vocal.
 
 **2 · Funkadelic — "Can You Get to That"** · ✓ web
-Changes: *vocals*. The single falsetto becomes a gospel-style group chorus.
-Why it connects: Sounds-like: the same mid-tempo P-Funk circle (Bootsy later joined it), with an acoustic,
-church-like feel.
-🎧 Listen for: the call-and-response between the lead and the backing choir.
+Changes: *vocals*. The single falsetto becomes a gospel-style group chorus. *Sounds-like:* the same mid-tempo P-Funk circle (Bootsy later joined it), with an acoustic, church-like feel.
+🎧 The call-and-response between the lead and the backing choir.
 
 **3 · Khruangbin — "Maria También"** · ✓ web
-Changes: *era*. Forward to 2018: the groove stays laid-back, but voices almost disappear.
-Why it connects: Sounds-like: a bass-and-drums pocket as relaxed as "Redbone", with guitar taking the melody.
-🎧 Listen for: the bass repeating one short figure while the guitar wanders over it.
+Changes: *era*. Forward to 2018: the groove stays laid-back, but voices almost disappear. *Sounds-like:* a bass-and-drums pocket as relaxed as "Redbone", with guitar taking the melody.
+🎧 The bass repeats one short figure while the guitar wanders.
 
 **4 · Altın Gün — "Goca Dünya"** · ✓ web
-Changes: *place/language*. Same psychedelic groove; now a Turkish song with saz-like lines.
-Why it connects: Documented: the band reworks Turkish folk songs and 1970s Anatolian rock [Grammy.com interview].
-🎧 Listen for: how the keyboard doubles the vocal melody.
+Changes: *place/language*. Same psychedelic groove; now a Turkish song with saz-like lines. *Documented:* the band reworks Turkish folk songs and 1970s Anatolian rock [Grammy.com interview].
+🎧 How the keyboard doubles the vocal melody.
 
 **5 · Mdou Moctar — "Afrique Victime"** · ✓ web
-Changes: *structure*. Instead of a tight song, a long build that keeps climbing.
-Why it connects: Sounds-like: the same hypnotic, repeating rhythm section as step 4, with guitar as the main voice.
-🎧 Listen for: the moment the drums double up and the guitar solo takes off.
+Changes: *structure*. Instead of a tight song, a long build that keeps climbing. *Sounds-like:* the same hypnotic, repeating rhythm section as step 4, with guitar as the main voice.
+🎧 The moment the drums double up and the guitar solo takes off.
 
-*swap a pick (e.g. "swap 3, more vocals") · make it a playlist · go further out · tell me how these landed*
+*swap 3 · make it a playlist · tell me how these landed*
 
 📒 Want me to start a Music Passport so next time I remember what you liked?
 
-↪ Curious about Tuareg guitar music, where this path ended? I can give you a 2-minute tour.
+↪ Say "tour of desert blues" for a 2-minute tour of where this ended.
 
 ---
 

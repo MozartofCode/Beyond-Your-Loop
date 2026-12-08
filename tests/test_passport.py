@@ -15,17 +15,15 @@ import passport as P  # noqa: E402
 
 def sample():
     d = P.default_passport()
-    d["listener"]["nickname"] = "Ada"
-    d["listener"]["languages_ok"] = ["en", "tr", "pt"]
     d["favorites"]["artists"] = ["Khruangbin", "Altın Gün", "Childish Gambino"]
     d["favorites"]["tracks"] = ["Childish Gambino – Redbone"]
     d["dislikes"]["traits"] = ["screamed vocals", "songs over 10 minutes"]
     d["taste_summary"] = 'Warm grooves, "retro" sounds: lots of bass.'
-    d["listening_habits"] = {"repeat_share": 0.42, "eras": {"1970s": 0.2, "2010s": 0.6}}
-    d["gaps"] = [{"area": "Brazilian MPB", "why": "Same warm grooves", "tried": False}]
+    d["my_own_notes"] = {"repeat_share": 0.42, "eras": {"1970s": 0.2, "2010s": 0.6}}  # unknown key, kept
+    d["gaps"] = [{"area": "Brazilian MPB", "why": "Same warm grooves"}]
     d["recommended"] = [
         {"track": "Mdou Moctar – Afrique Victime", "date": "2026-12-04", "skill": "bridge",
-         "step_change": "instrumentation", "reaction": "loved"},
+         "reaction": "loved"},
     ]
     d["current_dig"] = {"album": "Gal Costa – Gal Costa", "assigned": "2026-12-04",
                         "questions": ["What does the guitar do?", "Which track felt closest?"]}
@@ -109,7 +107,7 @@ class PassportFileTest(unittest.TestCase):
 
     def test_header_mentions_key_facts(self):
         header = P.render_header(sample())
-        self.assertIn("Music Passport · Ada", header)
+        self.assertIn("# 🎧 Music Passport", header)
         self.assertIn("Gal Costa – Gal Costa", header)
         self.assertIn("●●○○○", header)
         self.assertIn("Keep this file", header)
@@ -145,7 +143,7 @@ class ApplyTest(unittest.TestCase):
     def test_set_add_remove_upsert(self):
         d = sample()
         new = P.apply_changes(d, {
-            "set": {"adventurousness": 3, "listener.spotify.premium": "yes"},
+            "set": {"adventurousness": 3, "default_distance": "mid"},
             "add": {
                 "favorites.artists": ["khruangbin", "Tinariwen"],
                 "recommended": [
@@ -156,11 +154,11 @@ class ApplyTest(unittest.TestCase):
             "remove": {"dislikes.traits": ["SCREAMED VOCALS"], "gaps": ["Brazilian MPB"]},
         })
         self.assertEqual(new["adventurousness"], 3)
-        self.assertEqual(new["listener"]["spotify"]["premium"], "yes")
+        self.assertEqual(new["default_distance"], "mid")
         self.assertEqual(new["favorites"]["artists"], ["Khruangbin", "Altın Gün", "Childish Gambino", "Tinariwen"])
         self.assertEqual(len(new["recommended"]), 2)
         self.assertEqual(new["recommended"][0]["reaction"], "liked")
-        self.assertEqual(new["recommended"][0]["step_change"], "instrumentation")
+        self.assertEqual(new["recommended"][0]["skill"], "bridge")
         self.assertEqual(new["dislikes"]["traits"], ["songs over 10 minutes"])
         self.assertEqual(new["gaps"], [])
         self.assertEqual(new["updated"], P.today())

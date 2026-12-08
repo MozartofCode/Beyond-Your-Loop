@@ -13,7 +13,7 @@ Usage:
   python passport.py render FILE [--out FILE]
 
 CHANGES.json may contain any of:
-  {"set":    {"adventurousness": 3, "listener.spotify.premium": "yes"},
+  {"set":    {"adventurousness": 3, "default_distance": "mid"},
    "add":    {"favorites.artists": ["Khruangbin"],
               "recommended": [{"track": "Khruangbin – Maria También", ...}]},
    "remove": {"dislikes.genres": ["hyperpop"]}}
@@ -34,21 +34,17 @@ RECOMMENDED_CAP = 150
 DISTANCES = ("near", "mid", "far")
 REACTIONS = ("loved", "liked", "meh", "disliked", "unheard")
 DIG_REACTIONS = ("loved", "liked", "mixed", "meh", "disliked", "unheard")
-GENRE_VERDICTS = ("loved", "liked", "mixed", "not_for_me")
-TRISTATE = ("yes", "no", "unknown")
 
 # Key field that identifies a record inside each list of records.
 RECORD_KEYS = {
     "recommended": "track",
     "digs": "album",
-    "explored_genres": "genre",
     "gaps": "area",
 }
 
 TOP_LEVEL_ORDER = [
-    "passport_version", "updated", "listener", "adventurousness",
-    "default_distance", "favorites", "dislikes", "taste_summary",
-    "listening_habits", "gaps", "explored_genres", "recommended", "digs",
+    "passport_version", "updated", "adventurousness", "default_distance",
+    "favorites", "dislikes", "taste_summary", "gaps", "recommended", "digs",
     "current_dig", "heard_artists",
 ]
 
@@ -65,19 +61,12 @@ def default_passport():
     return {
         "passport_version": SCHEMA_VERSION,
         "updated": today(),
-        "listener": {
-            "nickname": "",
-            "languages_ok": [],
-            "spotify": {"connected": "unknown", "premium": "unknown"},
-        },
         "adventurousness": 2,
         "default_distance": "near",
         "favorites": {"artists": [], "tracks": [], "genres": []},
         "dislikes": {"artists": [], "genres": [], "traits": []},
         "taste_summary": "",
-        "listening_habits": {},
         "gaps": [],
-        "explored_genres": [],
         "recommended": [],
         "digs": [],
         "current_dig": None,
@@ -412,7 +401,7 @@ def _emit(value, indent, out, key_order=None):
                 out.append("%s%s:" % (pad, label))
                 _emit(v, indent + 2, out)
             elif isinstance(v, list) and v:
-                if _is_short_flow(v) and k in ("languages_ok", "questions"):
+                if _is_short_flow(v) and k in ("questions",):
                     out.append("%s%s: [%s]" % (pad, label, ", ".join(_emit_flow_item(x) for x in v)))
                 else:
                     out.append("%s%s:" % (pad, label))
@@ -536,8 +525,7 @@ def render_header(data):
         dig_line = "%s (since %s)" % (dig.get("album"), dig.get("assigned", "?"))
     else:
         dig_line = "none yet"
-    nickname = ((data.get("listener") or {}).get("nickname") or "").strip()
-    title = "# 🎧 Music Passport" + (" · %s" % nickname if nickname else "")
+    title = "# 🎧 Music Passport"
     lines = [
         title,
         "",
@@ -553,9 +541,8 @@ def render_header(data):
         "- **Adventurousness:** %s (%s/5) · default distance: %s"
         % (_bar(data.get("adventurousness")), data.get("adventurousness", "?"), data.get("default_distance", "near")),
         "- **This week's dig:** %s" % dig_line,
-        "- **So far:** %s recommended · %s dug · %s explored"
-        % (_count(data.get("recommended"), "track"), _count(data.get("digs"), "album"),
-           _count(data.get("explored_genres"), "genre")),
+        "- **So far:** %s recommended · %s dug"
+        % (_count(data.get("recommended"), "track"), _count(data.get("digs"), "album")),
         "",
         "> **Keep this file.** Next time, attach it (or paste it) at the start of a chat and Claude picks up where you",
         "> left off. You can edit anything — just keep the yaml block below intact.",
@@ -606,22 +593,6 @@ def validate(data):
     if data.get("default_distance") not in DISTANCES:
         errors.append("default_distance must be one of: %s." % ", ".join(DISTANCES))
 
-    listener = data.get("listener")
-    if listener is not None:
-        if not isinstance(listener, dict):
-            errors.append("listener must be a map.")
-        else:
-            if "languages_ok" in listener and not _is_str_list(listener["languages_ok"]):
-                errors.append("listener.languages_ok must be a list of words.")
-            spotify = listener.get("spotify")
-            if spotify is not None:
-                if not isinstance(spotify, dict):
-                    errors.append("listener.spotify must be a map.")
-                else:
-                    for k in ("connected", "premium"):
-                        if k in spotify and spotify[k] not in TRISTATE:
-                            errors.append("listener.spotify.%s must be yes, no or unknown." % k)
-
     for section in ("favorites", "dislikes"):
         block = data.get(section)
         if not isinstance(block, dict):
@@ -634,10 +605,6 @@ def validate(data):
     for key in ("taste_summary",):
         if key in data and data[key] is not None and not isinstance(data[key], str):
             errors.append("%s must be text." % key)
-
-    habits = data.get("listening_habits")
-    if habits is not None and not isinstance(habits, dict):
-        errors.append("listening_habits must be a map.")
 
     def records(key, enum_field=None, enum=None):
         items = data.get(key)
@@ -656,7 +623,6 @@ def validate(data):
 
     records("recommended", "reaction", REACTIONS)
     records("digs", "reaction", DIG_REACTIONS)
-    records("explored_genres", "verdict", GENRE_VERDICTS)
     records("gaps")
 
     dig = data.get("current_dig")

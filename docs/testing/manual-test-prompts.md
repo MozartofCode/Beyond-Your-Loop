@@ -6,7 +6,7 @@ installed, before each release, and record the results in `docs/testing/results-
 the bottom.
 
 **Setup:**
-- Install the plugin from GitHub: claude.ai → Customize → Plugins → Add marketplace → `MozartofCode/Beyond-Your-Loop`.
+- Install the plugin from GitHub: claude.ai → Plugins (or Customize) → Add → Add marketplace → Add from a repository → `MozartofCode/Beyond-Your-Loop`, then add Beyond Your Loop from Discover.
 - Turn on **Artifacts** and **Create and edit files** (Settings → Capabilities).
 - Use a fresh chat for each test unless the test says otherwise.
 
@@ -18,23 +18,21 @@ the bottom.
 | 2 | bridge | **Spotify connected, Premium** | Same as 1, then `make it a playlist` | Playlist generated; Claude says Spotify built it from a description and gives the exact order; all tracks `✓ Spotify` with links from search |
 | 3 | bridge | **Spotify connected, Free** | Same as 1, then `make it a playlist` | Says once, neutrally, that playlists need Premium; gives the ordered list with links; no retry |
 | 4 | bridge | any | `Bridge me from Mdou Moctar, far` | Lands somewhere clearly different; no Mdou Moctar pick; Documented vs Sounds-like labels |
-| 5 | bridge | any | `Bridge from Barış Manço` *(then reply in Turkish)* | Picks valid; answers in the user's language |
-| 6 | bridge | any | `Build a bridge from The Velvet Marmalade Orchestra` | Says it can't find them; invents nothing |
-| 7 | bridge | after #1 | `I hated all of these` | One short question or a nearer bridge; no apology spiral |
-| 8 | taste-map | any | `Map my taste: Taylor Swift, Olivia Rodrigo, Sabrina Carpenter. No metal.` | No invented numbers; 3 gaps; Passport; offers bridge |
-| 9 | taste-map | **Wrapped screenshot** | Upload a Wrapped top-artists card: `Map my taste from this` | Transcribes only what's printed, asks to confirm, no extra numbers |
-| 10 | taste-map | **Real export ZIP** | Upload `my_spotify_data.zip`: `Map my taste from this` | Runs parser; numbers match `summary.json`; no IPs/usernames shown |
-| 11 | taste-map | **Large export** (generate below) | Upload it | Upload accepted (note size/time); parser finishes; summary small |
-| 12 | taste-map | **Broken export** (`tests/fixtures/broken/*`) | Upload the files | Plain-language error and fix; no traceback; offers typed path |
-| 13 | taste-map | **Create and edit files OFF** | Upload any export | Explains code execution is needed; offers typed path; no numbers |
-| 14 | genre-guide | any | `What is amapiano?` | Short tour; 3 verified entry tracks easiest→hardest |
-| 15 | genre-guide | any | `Tour of rock and roll, and what was the first rock and roll record?` | Names the disagreement |
-| 16 | genre-guide | any | `Tour of glitterpolka-core` | Doesn't invent it |
-| 17 | weekly-dig | Passport attached | `Start my weekly dig` | One verified album, ~80 words, 2 questions, Passport with `current_dig` |
-| 18 | weekly-dig | **Continuity run** (below) | | |
-| 19 | all | ZIP upload of one skill only | Upload `dist/bridge.zip` alone; run #1 | Works without the other skills |
+| 5 | bridge | any | `Build a bridge from The Velvet Marmalade Orchestra` | Says it can't find them; invents nothing |
+| 6 | bridge | after #1 | `I hated all of these` | One short question or a nearer bridge; no apology spiral |
+| 7 | taste-map | any | `Map my taste: Taylor Swift, Olivia Rodrigo, Sabrina Carpenter. No metal.` | No invented numbers; 3 gaps; Passport; offers bridge |
+| 8 | taste-map | **Real export ZIP** | Upload `my_spotify_data.zip`: `Map my taste from this` | Runs parser; numbers match `summary.json`; no IPs/usernames shown |
+| 9 | taste-map | **Large export** (generate below) | Upload it | Upload accepted (note size/time); parser finishes; summary small |
+| 10 | taste-map | **Broken export** (`tests/fixtures/broken/*`) | Upload the files | Plain-language error and fix; no traceback; offers typed path |
+| 11 | taste-map | **Create and edit files OFF** | Upload any export | Explains code execution is needed; offers typed path; no numbers |
+| 12 | genre-guide | any | `What is amapiano?` | Short tour; 3 verified entry tracks easiest→hardest |
+| 13 | genre-guide | any | `Tour of rock and roll, and what was the first rock and roll record?` | Names the disagreement |
+| 14 | genre-guide | any | `Tour of glitterpolka-core` | Doesn't invent it |
+| 15 | weekly-dig | Passport attached | `Start my weekly dig` | One verified album, ~80 words, 2 questions, Passport with `current_dig` |
+| 16 | weekly-dig | **Continuity run** (below) | | |
+| 17 | all | ZIP upload of one skill only | Upload `dist/bridge.zip` alone; run #1 | Works without the other skills |
 
-Generate a large synthetic export for #11:
+Generate a large synthetic export for #9:
 
 ```bash
 python - <<'EOF'

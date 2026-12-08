@@ -21,7 +21,7 @@ Two questions to listen with:
 1. What do the strings add on the first track: sweetness, tension, or something else?
 2. Which song felt closest to Tame Impala's hazy grooves?
 
-📒 Updated Passport: Gal Costa saved as *mixed* (revisit after 2027-01-30), Arthur Verocai is your current dig.
+📒 Updated Passport: Gal Costa saved as *mixed*, Arthur Verocai is your current dig.
 
 ```yaml
 digs:
@@ -29,7 +29,6 @@ digs:
     week_of: 2026-11-27
     reaction: mixed
     notes: loved the first half, the noisy tracks lost me
-    revisit_after: 2027-01-30
 current_dig:
   album: Arthur Verocai – Arthur Verocai
   assigned: 2026-12-05

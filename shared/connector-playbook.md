@@ -9,8 +9,7 @@ affiliated with Spotify. Verified 2026-12-05; if your tools differ, follow the d
 builds a private playlist from a text description) · `get_currently_playing` · `save_to_library` /
 `remove_from_library` (one URI). There is no tool to pass an exact track list or read a playlist back.
 
-- Every call needs `language` (the person's BCP 47 locale, e.g. `en-US`, `tr-TR`). Prompts in their language,
-  ≤ 1,000 characters, names replaced with "me"/"my".
+- Every call needs a `language` locale (e.g. `en-US`). Prompts ≤ 1,000 characters, names replaced with "me"/"my".
 - Show only links a tool returned, exactly as returned. Never construct Spotify URLs while the connector is in use.
 - Never claim something was saved unless `save_to_library` succeeded.
 
@@ -40,11 +39,10 @@ An unknown starting artist with no exact match: say you couldn't find them and a
   built it from your description, give the link, the ordered list (§4) as a reference, and offer to add it to their
   library (`save_to_library` with its `uri`, only if they say yes). In testing it kept a 3-song order exactly.
 - **NOT_SUBSCRIBED / PREMIUM_REQUIRED_FALLBACK:** say once, neutrally, that playlists need Premium (no promotion, no
-  retry), give the ordered list, and record `premium: no`. Saving tracks to Liked Songs one by one is an
+  retry), and give the ordered list. Saving tracks to Liked Songs one by one is an
   alternative only if they ask (it changes their library and loses the order).
 - `get_currently_playing` only for "bridge from what I'm playing"; saving or removing only on explicit request.
 - An authentication error: say the Spotify connector needs reconnecting (Settings → Connectors) and carry on.
-- Record what you learn: `spotify.connected: yes`, `premium: yes` after a generated playlist.
 
 ## 4. The ordered list (always available)
 

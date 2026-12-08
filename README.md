@@ -25,12 +25,11 @@ It is not another playlist generator. The explanations are the point.
 
 ```
 🧭 Childish Gambino → Bootsy's Rubber Band → Funkadelic → Khruangbin → Altın Gün → Mdou Moctar
-   near → mid · start: "Redbone" · changes: era, vocals, era, place/language, structure
+   near → mid · start: "Redbone"
 
 **1 · Bootsy's Rubber Band — "I'd Rather Be with You"** · ✓ Spotify
-Changes: *era*. Back to 1976: the same slow, falsetto-led funk.
-Why it connects: Documented: "Redbone" is widely reported to be built on this song.
-🎧 Listen for: the bass sliding between notes under the vocal.
+Changes: *era*. Back to 1976: the same slow, falsetto-led funk. *Documented:* "Redbone" is widely reported to be built on this song.
+🎧 The bass slides between notes under the vocal.
 …
 ```
 
@@ -40,7 +39,7 @@ See full example conversations in [`docs/examples/`](docs/examples).
 
 | Skill | Say something like… | You get |
 | --- | --- | --- |
-| 🗺️ **taste-map** | *"Map my taste"* (type artists, share Wrapped screenshots, or upload your Spotify data export) | A plain-language taste profile, three gaps worth trying, and your Music Passport |
+| 🗺️ **taste-map** | *"Map my taste"* (name a few artists, or upload your Spotify data export) | A plain-language taste profile, three gaps worth trying, and your Music Passport |
 | 🧭 **bridge** | *"I love 'Redbone'. What should I listen to next?"* | Five tracks, one change at a time, each with why it connects and what to listen for |
 | 📚 **genre-guide** | *"What is bossa nova? Where do I start?"* | A two-minute tour: origins, key artists, three entry tracks from easiest to hardest |
 | 💿 **weekly-dig** | *"My weekly dig"* | One album a week with context and two questions; next time, your reaction shapes the next pick |
@@ -58,15 +57,16 @@ flowchart LR
 
 ## Install
 
-You need a Claude account. Plugins in the Claude apps need a **paid plan**. Uploading single skills works on any
-plan with **Create and edit files** turned on (Settings → Capabilities).
+You need a Claude account, with **Create and edit files** turned on (Settings → Capabilities). The skills use it to
+make your Passport file and read Spotify exports.
 
 ### Option 1: Claude apps (claude.ai or desktop), recommended
 
-1. Go to **[claude.ai/customize/plugins](https://claude.ai/customize/plugins)** → **Add** → **Add marketplace**.
-2. Enter `MozartofCode/Beyond-Your-Loop` and install **beyond-your-loop**.
-3. Turn on **Artifacts** and **Create and edit files** (Settings → Capabilities). Skills need it to run their
-   scripts (exports and the Passport tool).
+1. Open **[claude.ai/plugins](https://claude.ai/plugins)** (the **Plugins** menu in the sidebar; called
+   **Customize** on some accounts) → **Add** → **Add marketplace** → **Add from a repository**.
+2. Enter `MozartofCode/Beyond-Your-Loop`.
+3. In **Discover**, find **Beyond Your Loop** and click **Add**.
+4. Open a new chat and type **/**: you should see bridge, taste-map, genre-guide and weekly-dig.
 
 ### Option 2: Claude Code
 
@@ -76,11 +76,12 @@ plan with **Create and edit files** turned on (Settings → Capabilities).
 
 On older versions: `/plugin marketplace add MozartofCode/Beyond-Your-Loop`, then `/plugin install beyond-your-loop@beyond-your-loop`.
 
-### Option 3: Upload single skills (any plan)
+### Option 3: Upload single skills
 
 1. Download the skill ZIPs from the [latest release](https://github.com/MozartofCode/Beyond-Your-Loop/releases), or
    build them with `python tools/build_zips.py`.
-2. claude.ai → **Customize → Skills → Upload skill**, and choose e.g. `bridge.zip`. Each skill works on its own.
+2. In claude.ai's **Plugins** (or **Customize**) page, upload a skill ZIP such as `bridge.zip`. Each skill works on
+   its own.
 3. Make sure **Create and edit files** is on (Settings → Capabilities).
 
 ## Your first bridge in 3 minutes
@@ -119,8 +120,7 @@ full [privacy note](PRIVACY.md).
 - **Spotify exports** (`my_spotify_data.zip`) are read by a small script inside Claude's code sandbox. It opens
   only your listening-history and library files, **drops IP addresses, device info, username and country as it
   reads**, and passes Claude a short summary of counts. Your payment, user-data and search files are never opened.
-- **Every number** in your taste profile comes from that script or from what's printed on your screenshots. Claude
-  never estimates them.
+- **Every number** in your taste profile comes from that script. Claude never estimates them.
 - **Your Passport** contains taste only: no email, username, location or raw history.
 - Please check **Spotify's current terms** about using your data with AI tools before uploading an export: the
   [Spotify User Guidelines](https://www.spotify.com/legal/user-guidelines/), [Privacy Policy](https://www.spotify.com/legal/privacy-policy/)
@@ -140,14 +140,10 @@ full [privacy note](PRIVACY.md).
 
 ## FAQ
 
-**Is it free?** Yes, and open source (MIT). Plugins in the Claude apps need a paid Claude plan; single-skill uploads
-work on any plan with Create and edit files turned on.
+**Is it free?** Yes, and open source (MIT). It runs inside your own Claude plan; there's nothing else to pay for.
 
 **Does it need Spotify?** No. It works with any service: you get artist and title for every pick, plus Spotify links
 when available.
-
-**Does it work in other languages?** Yes. Write in your language and it answers in it. Music from anywhere is fair
-game, and you can tell it which languages you're happy to hear.
 
 **Where is my data stored?** Only in your chats and in the Passport file you choose to keep. This plugin has no server
 or database.

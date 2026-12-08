@@ -7,13 +7,13 @@ All notable changes to this project are listed here. Versions follow [Semantic V
 First public release.
 
 ### Added
-- **taste-map**: typed artists, Wrapped screenshots, and Spotify account or extended-history exports. A plain-language
+- **taste-map**: typed artists, and Spotify account or extended-history exports. A plain-language
   profile with three gaps worth trying, and creates the Music Passport. Every number comes from a script.
 - **bridge**: five verified tracks, one change at a time, at near / mid / far distance, with Documented vs
   Sounds-like connections and a listen-for point each. Swaps, playlists (with honest checking), reactions.
 - **genre-guide**: short genre tours with three entry tracks from easiest to hardest, fact-checked origins, and
-  named disagreements. Deeper on request.
-- **weekly-dig**: one album a week, reactions, occasional revisits of half-liked albums, optional reminders.
+  named disagreements.
+- **weekly-dig**: one album a week, reactions that shape the next pick, optional reminders.
 - **Music Passport** schema v1 and `passport.py` (new / validate / show / apply / render), standard library only.
 - `parse_export.py`, `inspect_export.py` and `genre_shares.py`, with privacy-first parsing (private fields dropped on
   read; unrelated export files never opened).
@@ -26,10 +26,21 @@ First public release.
   (Premium only) with the exact order always shown as a reference. Matching is strict, with look-alike letters
   folded (Spotify writes "Altin Gün"). See `docs/spike/results.md`.
 - Listening history from the connector is names only (no counts); "top artists" returns Made For You playlists.
-  The playbook says so, and taste-map's numbers still come only from exports or screenshots.
+  The playbook says so, and taste-map's numbers still come only from exports.
 - The settings name is now "Create and edit files" (Settings → Capabilities).
 - `generate_playlist` kept an exact 3-song list in order (checked in the Spotify app). Generated playlists aren't
   added to Your Library, so skills point people to the link.
+
+### Changed (focus pass, before release)
+- Four focused skills: removed Wrapped screenshot reading, album revisits, the long "go deeper" genre tour, and the
+  reply-in-your-language rules.
+- Sharper picks: every pick must name a concrete link to the step before, and look past the obvious playlist choice.
+- Shorter answers: three-line cards; a bridge or tour is about 180 words, a weekly dig about 100.
+- Smoother hand-offs: each skill ends with a ready-to-say next step, and a Passport made earlier in a chat is used
+  automatically.
+- Simpler Passport: dropped `listener`, `listening_habits`, `explored_genres`, `step_change`, `revisit_after` and
+  `tried`. Older Passports still work; unknown fields are kept.
+- Leaner skills load each reference only when needed; evals run cheaply on Haiku with `tools/run_evals.sh`.
 
 ### Pending confirmation
 - Export field names follow public descriptions and are confirmed against a real export with `inspect_export.py`.

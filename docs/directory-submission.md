@@ -28,7 +28,7 @@ security-scanned, and new listings are reviewed by a person. Self-hosted install
 **Short description:** Grow your music taste one small step at a time, and understand what you're hearing.
 
 **Long description:** Tell Claude a song you love and get a bridge of five tracks that each change just one thing,
-with why each connects and one thing to listen for. Map your taste from artists, Wrapped screenshots or your
+with why each connects and one thing to listen for. Map your taste from artists or your
 Spotify data export. Take quick genre tours, and get one album a week that adapts to your reactions. A small Music
 Passport file remembers what you liked. Works with or without the Spotify connector. No API keys, no server.
 Not affiliated with Spotify.
