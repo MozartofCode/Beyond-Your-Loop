@@ -30,4 +30,4 @@ follow-up for distance at the end:
 - Only 2–3 artists? That's enough to start. Say you'll learn more as they react.
 - Only genres ("I like rock")? Ask for one or two artists or songs within it. Genres are too broad to bridge from.
 - Only songs they dislike? Ask for one they like. You need at least one starting point.
-- They mention an artist you can't find? Verify it with search (`connector-playbook.md` §2). Never invent who it is.
+- They mention an artist you can't find? Verify it with one search (`recommendation-rules.md` §2). Never invent who it is.

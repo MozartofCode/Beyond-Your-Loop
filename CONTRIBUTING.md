@@ -41,12 +41,18 @@ python tools/lint_skills.py
 python -m unittest discover -s tests
 ```
 
-CI runs the same on every push. If you change a skill's behaviour, also run its evals (they use your Claude account
-and count against usage):
+CI runs the same on every push. If you change a skill's behaviour, also run its evals. They use your own Claude
+login and count against your plan's usage, so the runner keeps them cheap (Haiku, one run per case, local report)
+and stops if you hit your limit. Run only the cases you touched:
 
 ```bash
-claude plugin eval . --case 'bridge-*' --allow-tools Bash Write WebFetch WebSearch
+tools/run_evals.sh bridge-typed-start bridge-with-passport   # named cases
+tools/run_evals.sh                                           # all 20 (about $1 at API prices on Haiku)
+MODEL=sonnet tools/run_evals.sh                              # a stronger final check before a release
 ```
+
+On Haiku, a case may occasionally fail because the model answers without calling the skill; rerun it before
+treating it as a bug.
 
 …and the relevant rows of [`docs/testing/manual-test-prompts.md`](docs/testing/manual-test-prompts.md) in claude.ai.
 

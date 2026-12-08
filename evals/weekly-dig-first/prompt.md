@@ -1,6 +1,6 @@
 ---
 description: First dig from a Passport
-max_turns: 30
+max_turns: 25
 allowed_tools: [Skill, Read, Write, Bash, WebSearch, WebFetch]
 ---
 

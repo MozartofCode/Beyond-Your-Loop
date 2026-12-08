@@ -13,16 +13,11 @@ metadata:
 Give a short, friendly **tour** of a genre, so someone can enjoy it *and* understand what they're hearing. Short by
 default; deeper on request. Facts are checked, and disagreements are named.
 
-> Paths like `scripts/…` and `references/…` are relative to this skill's folder. In Claude Code use
-> `${CLAUDE_SKILL_DIR}/scripts/…`; in the Claude apps the skill folder is copied into the code sandbox.
-
-References:
-
-- `references/tour-template.md`: the exact layout for short and deep tours (**follow it**)
-- `references/recommendation-rules.md`: verification, Documented vs Sounds-like, no lyrics, tone
-- `references/output-style.md`: cards and endings
-- `references/connector-playbook.md`: verifying tracks with Spotify or the web
-- `references/passport-schema.md`: when a Passport is attached
+**Read only what this chat needs** (paths relative to this skill's folder; `${CLAUDE_SKILL_DIR}` in Claude Code),
+and don't reread files already read in this chat:
+- Always: `references/tour-template.md`, `references/recommendation-rules.md`, `references/output-style.md`.
+- Spotify tools present: `references/connector-playbook.md`.
+- A Passport attached: `references/passport-schema.md`.
 
 ## Flow
 
@@ -38,7 +33,7 @@ References:
 ### 2. Check the facts
 
 Use web search to confirm the **origin story** (place, rough era, roots) and the **key artists** for anything you're
-not certain of. Prefer encyclopedias, reputable music publications, label or artist pages, and scholarly sources.
+not certain of. Keep it to one or two searches; don't open pages unless results are unclear. Prefer encyclopedias, reputable music publications, label or artist pages, and scholarly sources.
 
 **When sources disagree** (who "invented" it, the first record, the exact year, the name), say so in one line and
 give both views with sources: *"Sources differ on the first record: some point to X (1968), others to Y (1970)."*
@@ -52,7 +47,7 @@ Don't silently pick one.
 - **Hardest:** the deep end. Longer, stranger or more demanding, but still rewarding.
 - **If a Passport is attached:** make the easiest one a bridge from their favorites, and skip artists in
   `recommended` and `heard_artists`.
-- **Verify all three** (playbook §2) and mark `✓ Spotify` / `✓ web`. Replace any that fail.
+- **Verify all three** (rules §2: one batched Spotify search, or one web search each) and mark `✓ Spotify` / `✓ web`. Replace any that fail.
 
 ### 4. Write the tour
 

@@ -17,17 +17,13 @@ Beyond Your Loop skill can build on it. Be curious and kind. Taste is never rank
 in `scripts/` or be printed on a screenshot the person gave you. **Never estimate, round up or invent a number.**
 If you don't have a number, describe the pattern in words instead.
 
-References (read when the step says so):
-
-- `references/intake-paths.md`: what to ask for, and the four ways in
-- `references/screenshot-intake.md`: reading Wrapped and other screenshots
-- `references/export-formats.md`: Spotify exports, how to request them, and how to run the parser
-- `references/profile-template.md`: how to write the taste profile
-- `references/recommendation-rules.md` and `references/output-style.md`: shared rules and layout
-- `references/passport-schema.md`: creating and updating the Passport
-
-> Paths like `scripts/…` and `references/…` are relative to this skill's folder. In Claude Code use
-> `${CLAUDE_SKILL_DIR}/scripts/…`; in the Claude apps the skill folder is copied into the code sandbox.
+**Read only what this chat needs** (paths relative to this skill's folder; `${CLAUDE_SKILL_DIR}` in Claude Code),
+and don't reread files already read in this chat:
+- Always: `references/profile-template.md`, `references/output-style.md`, `references/passport-schema.md`.
+- Typed artists you need to ask more about: `references/intake-paths.md`.
+- Screenshots: `references/screenshot-intake.md`. Exports: `references/export-formats.md`.
+- Before suggesting gaps with named artists: `references/recommendation-rules.md`.
+- Spotify tools present and they ask to use their Spotify: `references/connector-playbook.md` §3.
 
 ## Flow
 
@@ -61,13 +57,14 @@ If they already gave artists in their first message, skip the menu and use them.
   python scripts/parse_export.py <every uploaded file, folder or zip> --out summary.json
   ```
 
-  Read only the JSON it prints. **Never open or print raw history rows**, and never read other export files (user
+  Read only the JSON it prints, and say in one line what it left out (podcasts, short plays) and that private
+  fields like IP address were dropped. **Never open or print raw history rows**, and never read other export files (user
   data, payments, search history). If it prints an `error`, explain it in one or two plain sentences (e.g.
   "these files look empty or damaged, so there's no listening history in them"), with no file-by-file table, byte
   counts or words like JSON or fields. Then give the fix and offer the typed path.
 - **Genres and eras** (exports have none): label the top 25–30 artists with 1–2 genres and the decade they're best
   known for, in `artist_labels.json` (format in `export-formats.md`). Use web search for any artist you're not sure
-  about, and leave out artists you can't place rather than guessing. Then run:
+  about, and leave out artists you can't place rather than guessing. Never infer genres or gaps from song or album titles. Then run:
 
   ```bash
   python scripts/genre_shares.py summary.json artist_labels.json
@@ -95,7 +92,7 @@ Build it with `scripts/passport.py`:
    (`repeat_share_pct`, `new_artists_per_month`, `skip_rate_pct`, `top_eras`).
 
 Without code execution, write it by hand from the schema. Give them the whole file and tell them how to save it
-(`passport-schema.md` rule 7).
+(`passport-schema.md` rule 6).
 
 **Privacy:** the Passport holds taste only: no username, email, location, or raw history.
 

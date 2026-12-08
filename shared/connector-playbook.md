@@ -1,128 +1,63 @@
-# Spotify connector playbook (shared by every skill)
+# Spotify connector playbook
 
-Beyond Your Loop works **with or without** the official Spotify connector in Claude. This file says how to use it
-when it's there, and what to do when it isn't. Beyond Your Loop is not affiliated with Spotify.
+Read this only when Spotify tools are present, or when giving the ordered list (§4). Beyond Your Loop isn't
+affiliated with Spotify. Verified 2026-12-05; if your tools differ, follow the definitions you actually have.
 
-> **Verified 2026-12-05** from the connector's own tool definitions and live searches (see `docs/spike/results.md` in
-> the repo). If the tools you see differ, **follow the definitions you actually have** and adapt.
+## 1. Tools and their rules
 
-## 1. The tools
+`search` (find music; also the person's recent and most-played items) · `generate_playlist` (**Premium only**;
+builds a private playlist from a text description) · `get_currently_playing` · `save_to_library` /
+`remove_from_library` (one URI). There is no tool to pass an exact track list or read a playlist back.
 
-| Tool | What it does | Account |
-| --- | --- | --- |
-| `search` | Finds tracks, albums, artists, playlists, podcasts. Can also return the person's recently played, most-played and liked items, and recommendations | Free or Premium |
-| `generate_playlist` | Makes a **private playlist from a text description**. There is **no** way to pass an exact track list, and no tool to read a playlist back | **Premium only** |
-| `get_currently_playing` | What's playing right now | Free or Premium |
-| `save_to_library` / `remove_from_library` | Save or remove one item by its Spotify URI | Free or Premium |
+- Every call needs `language` (the person's BCP 47 locale, e.g. `en-US`, `tr-TR`). Prompts in their language,
+  ≤ 1,000 characters, names replaced with "me"/"my".
+- Show only links a tool returned, exactly as returned. Never construct Spotify URLs while the connector is in use.
+- Never claim something was saved unless `save_to_library` succeeded.
 
-The connector's own rules, which you must follow:
+## 2. Verify picks with search
 
-- **Every call needs `language`:** the person's BCP 47 locale (`en-US`, `tr-TR`, `pt-BR`…).
-- Write prompts **in the person's language**, at most 1,000 characters.
-- Replace names or usernames with "me" or "my".
-- **Only show links the tool returned. Never construct Spotify URLs while the connector is in use.**
-- Never fabricate or alter names, metadata or links. Don't claim something was saved unless `save_to_library`
-  succeeded.
+1. **Batch first:** one `search` listing all picks (`Find these tracks: 1. "Title" by Artist 2. …`, `limit: 20`).
+   Search individually only for picks you can't match.
+2. Look only at `entity_type` `MUSIC` (tracks) or `COLLECTION` (albums); ignore podcasts.
+3. Accept only an exact artist **and** title match, ignoring case, accents and look-alike letters (Spotify writes
+   **Altin Gün**: ı=i, ş=s, ç=c, ö=o, ü=u, ã=a), a leading "The", "&" vs "and", and suffixes like "- Remastered" or
+   "feat. …".
+4. **A miss is never empty:** search returns unrelated near-matches. No exact match = the pick fails; replace it.
+5. Keep `url` (to show) and `uri` (to save). Prefer the original album version. `bpm` may be quoted as Spotify's
+   ("about 98 BPM according to Spotify"); never estimate tempo yourself.
 
-If no Spotify tools are present, `connected = unknown` for this chat. Use the **no connector** path (§5), and don't
-ask the person to connect unless they want a playlist made for them.
+An unknown starting artist with no exact match: say you couldn't find them and ask for a song or spelling.
 
-## 2. Verify a track or album (search)
+## 3. Personal data and playlists (only when asked)
 
-For every pick:
+- **History:** "my recently played" returns a few tracks with no counts or dates; "my top artists" returns Spotify's
+  Made For You playlists ("On Repeat", "Your Top Songs <year>"), not a ranked list, sometimes mixed with other
+  people's playlists (trust only creator Spotify). Use names only, never invent counts or shares, and add favorites
+  to the Passport only after they confirm.
+- **Playlist:** `generate_playlist` with a prompt naming every track in order, e.g. `Create a playlist called
+  "Beyond Your Loop: Redbone → Mdou Moctar" with exactly these 5 songs in this order: 1. "…" by …, 2. … Do not add
+  other songs.` It returns the playlist link but not its tracks, and it **isn't added to Your Library**. Say Spotify
+  built it from your description, give the link, the ordered list (§4) as a reference, and offer to add it to their
+  library (`save_to_library` with its `uri`, only if they say yes). In testing it kept a 3-song order exactly.
+- **NOT_SUBSCRIBED / PREMIUM_REQUIRED_FALLBACK:** say once, neutrally, that playlists need Premium (no promotion, no
+  retry), give the ordered list, and record `premium: no`. Saving tracks to Liked Songs one by one is an
+  alternative only if they ask (it changes their library and loses the order).
+- `get_currently_playing` only for "bridge from what I'm playing"; saving or removing only on explicit request.
+- An authentication error: say the Spotify connector needs reconnecting (Settings → Connectors) and carry on.
+- Record what you learn: `spotify.connected: yes`, `premium: yes` after a generated playlist.
 
-1. Call `search` with `prompt: "\"<Title>\" by <Artist>"` and `limit: 3`–`5`. For an album: `"<Album>" album by
-   <Artist>`.
-2. Look only at results with `entity_type: "MUSIC"` (tracks) or `"COLLECTION"` (albums). Ignore podcast episodes.
-3. **Accept only if** the artist matches **and** the title matches. When comparing:
-   - Ignore case, accents and look-alike letters: Spotify writes **Altin Gün** for Altın Gün (`ı` = `i`, `ş` = `s`,
-     `ç` = `c`, `ö` = `o`, `ü` = `u`, `ã` = `a`…).
-   - Ignore a leading "The", and treat "&" and "and" as the same.
-   - Ignore suffixes like "- Remastered 2011", "(Live)" or "feat. …".
-4. **A miss does not come back empty.** Search returns the nearest unrelated things (for a made-up band it returned
-   "Marmalade" and "The Velvet Alley"). If nothing matches exactly, the pick **fails**: replace it and verify the
-   replacement.
-5. Prefer the original album version over a single, remaster or compilation when there's a choice. Note the
-   `parent.name` (album).
-6. Keep the result's `url` (the link to show, exactly as returned) and `uri` (for saving).
-7. Results also include `duration_ms` and sometimes `bpm`. You may use these numbers, attributed to Spotify ("about
-   98 BPM according to Spotify"), for example on a `rhythm` step. Never estimate a tempo yourself.
-
-To save calls, you may search several picks at once ("Find these tracks: 1. … 2. …", `limit: 20`). Then verify each
-one strictly as above, and search individually for any you can't match.
-
-**Unknown or obscure artist** (a user's favorite): search for the artist. No exact match → don't invent anything.
-Say you couldn't find them and ask for a song title or spelling.
-
-## 3. Listening history (only when asked)
-
-Use this **only** when the person asks ("use my Spotify", "what have I been playing?") or agrees to it in taste-map.
-Say what you're fetching before you do it. What `search` actually returns (tested 2026-12-05):
-
-- **"my recently played tracks"** → a handful of tracks (names, artists, `duration_ms`, `bpm`). **No play counts and
-  no timestamps.**
-- **"my top artists" / "my most played"** → **not a ranked list.** Spotify's Made For You playlists ("Your Top Songs
-  <year>", "On Repeat", "Repeat Rewind", mood mixes). Their descriptions may hint at genres. Results can also include
-  *other users'* public playlists with the same name: only trust items whose creator is Spotify.
-
-So:
-
-- Use what comes back as **names only**. Never invent play counts, ranks or percentages. Never turn a playlist
-  description's genre hints into shares.
-- You may link the person's "On Repeat" or "Your Top Songs" playlist (the `url` as returned) and ask them to tell you
-  which artists in it they love.
-- Don't put raw history in the Passport. Add favorites only after the person confirms them.
-- If personal queries fail with an authentication error, say the Spotify connector needs reconnecting
-  (Settings → Connectors) and carry on without it.
-
-## 4. Make a playlist (Premium only)
-
-Only when the person asks ("make it a playlist").
-
-1. Call `generate_playlist` with a prompt in their language that names every track in order. For example:
-   `Create a playlist called "Beyond Your Loop: Redbone → Mdou Moctar" with exactly these 5 songs in this order:
-   1. "I'd Rather Be with You" by Bootsy's Rubber Band, 2. … Do not add other songs.`
-2. **Be honest about the limits.** Spotify builds generated playlists itself. In testing it kept an exact 3-song list
-   in order, but that isn't guaranteed for every list, and it may give the playlist its own name. The response is the playlist (`name`, `url`, `uri`) **without its tracks**, and
-   there's no tool to read it back. Show the link it returned and say:
-   *"Spotify made this from my description, so give it a quick look. Here's the exact order as a reference:"*,
-   followed by the ordered list (§5).
-   **The playlist is not added to Your Library**, and `search` can't find it afterwards. Tell the person to open it
-   from the link. Offer to add it to their library with `save_to_library` (the playlist's `uri`), and do it only if
-   they say yes.
-3. If the response says **NOT_SUBSCRIBED** or **PREMIUM_REQUIRED_FALLBACK** (a Free account):
-   - Say once, neutrally, that making playlists needs Spotify Premium. Don't promote it, and don't retry.
-   - Give the ordered list.
-   - Record `listener.spotify.premium: no` if they have a Passport.
-4. **Exact alternative, only on request:** you can save each verified track to their **Liked Songs** with
-   `save_to_library`, one URI at a time. Say that this changes their library and won't keep the order. Never do it
-   unprompted.
-
-Record what you learn in the Passport: `listener.spotify.connected: yes`, and `premium: yes` once a playlist was
-generated, or `no` after NOT_SUBSCRIBED.
-
-## 5. The ordered list (always available)
+## 4. The ordered list (always available)
 
 ```
-🧭 Your bridge, in order: add these to a playlist in this order
+🧭 Your bridge, in order
 1. Khruangbin — "Maria También" (Con Todo El Mundo)
-   https://open.spotify.com/track/…          ← with the connector: the url exactly as search returned it
-2. Altın Gün — "Goca Dünya" (On)
+   <url from search, exactly as returned>
 ```
 
-- **With the connector:** use each track's `url` from search, exactly as returned.
-- **Without the connector:** give artist, title and album. You may add a Spotify search link built from the artist
-  and title (`https://open.spotify.com/search/` + URL-encoded `Artist Title`). It can't point to the wrong track. Never
-  guess a track ID.
-- Mention once that each artist and title can be found on any streaming service.
+With the connector, use each track's returned `url`. Without it, give artist, title and album, optionally with a
+search link `https://open.spotify.com/search/` + URL-encoded `Artist Title` (never a guessed track ID), and note once
+that every pick can be found on any service.
 
-## 6. Other tools
+## 5. Failures
 
-- `get_currently_playing`: for "bridge from what I'm playing now". Only when asked. Say "This is playing on
-  Spotify".
-- `save_to_library` / `remove_from_library`: only on an explicit request ("save the album").
-
-## 7. Failures
-
-If a tool errors or times out, say so in one line and carry on with the ordered list. Don't retry more than once.
-Don't blame the person's account.
+A tool error or timeout: say so in one line, give the ordered list, retry at most once, never blame their account.

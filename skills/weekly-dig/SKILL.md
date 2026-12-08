@@ -13,16 +13,12 @@ metadata:
 One album a week, chosen for this person, with a little context and two questions to listen with. Next time:
 hear how it went, update the Passport, choose the next one. A calm habit: **no streaks, no scores, no guilt.**
 
-> Paths like `scripts/…` and `references/…` are relative to this skill's folder. In Claude Code use
-> `${CLAUDE_SKILL_DIR}/scripts/…`; in the Claude apps the skill folder is copied into the code sandbox.
-
-References:
-
-- `references/dig-cycle.md`: choosing albums, revisits, reactions, edge cases (**follow it**)
-- `references/scheduling.md`: optional weekly reminder setup
-- `references/recommendation-rules.md`, `references/output-style.md`: shared rules and layout
-- `references/connector-playbook.md`: verifying the album
-- `references/passport-schema.md`: reading and updating the Passport
+**Read only what this chat needs** (paths relative to this skill's folder; `${CLAUDE_SKILL_DIR}` in Claude Code),
+and don't reread files already read in this chat:
+- Always: `references/dig-cycle.md`, `references/recommendation-rules.md`, `references/output-style.md`.
+- A Passport attached or being created: `references/passport-schema.md`.
+- Spotify tools present: `references/connector-playbook.md`.
+- Only if they ask about reminders: `references/scheduling.md`.
 
 ## Flow
 
@@ -49,7 +45,7 @@ Record it (`dig-cycle.md` → *Recording a reaction*), and if their answers say 
 
 Follow `dig-cycle.md` → *Choosing*. Usually from `gaps`, neighbors of loved digs, and `explored_genres`. About one
 visit in five, if one is due, offer a **revisit** of an album they only half-liked, as an option, never forced.
-Verify the album exists (playbook §2: search for the album, or the web). Never invent an album or its tracklist.
+Verify the album exists with one search (Spotify, or the web). Never invent an album or its tracklist.
 
 ### 4. Present it
 

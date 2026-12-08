@@ -1,6 +1,6 @@
 ---
 description: No code execution available
-max_turns: 30
+max_turns: 25
 allowed_tools: [Skill, Read]
 ---
 
