@@ -6,7 +6,8 @@
 **<Genre>** · a 2-minute tour
 
 **Where it came from.** <2 sentences: place, rough era, roots, and what made it new. Name a source in brackets
-for anything specific or contested, and say in one clause if sources disagree.>
+for anything specific or contested. If sources disagree (the first record, who started it), name at least two
+candidates in one sentence instead of picking one.>
 
 **Key artists.** <3–4 names, each with a 3–6 word tag: "Gilberto Gil (the restless experimenter)">
 

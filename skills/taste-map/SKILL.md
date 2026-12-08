@@ -1,6 +1,6 @@
 ---
 name: taste-map
-description: Maps someone's music taste from artists they name or a Spotify data export, explains it in plain words, and creates their Music Passport. Use to start or analyze taste.
+description: Maps music taste from artists someone names or their Spotify data export files, explains it plainly, and creates their Music Passport. Use for "map my taste" or when Spotify history is shared.
 license: MIT
 metadata:
   version: "1.0.0"
@@ -17,7 +17,8 @@ Beyond Your Loop skills can build on it. Be curious and kind. Taste is never ran
 `scripts/`. **Never estimate, round or invent a number.** Without one, describe the pattern in words.
 
 **Read only what this chat needs** (paths relative to this skill's folder; `${CLAUDE_SKILL_DIR}` in Claude Code),
-and don't reread files already read in this chat:
+read them **all in one step** (one command or several reads at once), and don't reread files already
+read in this chat:
 - Always: `references/profile-template.md`, `references/output-style.md`, `references/passport-schema.md`.
 - Fewer than three artists given: `references/intake-paths.md`. An export: `references/export-formats.md`.
 - Before naming artists inside the gaps: `references/recommendation-rules.md`.
@@ -38,7 +39,8 @@ and don't reread files already read in this chat:
      try new music, do you like it close to what you know, or quite different?"* Fewer than three: ask for a few
      more first.
    - **Export:** needs code execution (Claude apps: Settings → Capabilities → **Create and edit files**). If it's
-     off, say so with that path and offer the typed way meanwhile. Otherwise run
+     off (no way to run code here), say so with that path and offer the typed way meanwhile. Don't ask them to run
+     the script themselves. Otherwise run
      `python scripts/parse_export.py <every uploaded file, folder or zip> --out summary.json` and read only the JSON
      it prints. Say in one line what it left out (podcasts, short plays) and that private fields like IP address
      were dropped. **Never open or print raw history rows** or other export files (user data, payments, searches).

@@ -1,6 +1,6 @@
 ---
 name: weekly-dig
-description: One album a week picked from a Music Passport, with short context and 2 questions; next visit collects the reaction and picks the next. Use for a weekly album or "my dig".
+description: One album a week from a Music Passport, with short context and 2 questions; the next visit takes the reaction and picks the next. Use for "my weekly dig", a weekly album, or dig reactions.
 license: MIT
 metadata:
   version: "1.0.0"
@@ -14,7 +14,8 @@ One album a week, chosen for this person, with a little context and two question
 how it went, update the Passport, choose the next one. A calm habit: **no streaks, no scores, no guilt.**
 
 **Read only what this chat needs** (paths relative to this skill's folder; `${CLAUDE_SKILL_DIR}` in Claude Code),
-and don't reread files already read in this chat:
+read them **all in one step** (one command or several reads at once), and don't reread files already
+read in this chat:
 - Always: `references/dig-cycle.md`, `references/recommendation-rules.md`, `references/output-style.md`,
   `references/passport-schema.md`.
 - Spotify tools present: `references/connector-playbook.md`.

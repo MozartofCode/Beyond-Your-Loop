@@ -1,6 +1,6 @@
 ---
 name: bridge
-description: Recommends 5 tracks stepping from a song you like toward new music, one change at a time, or explains why you love a song. Use for "what should I listen to next" or "why do I love this".
+description: Five tracks stepping from a song you like toward new music, one change at a time, or why you love a song. Use for what to listen to next, reactions to picks, or "why do I love this".
 license: MIT
 metadata:
   version: "1.0.0"
@@ -21,7 +21,8 @@ Code):
 - Spotify tools present, or they want a playlist or list: `references/connector-playbook.md`.
 - A Passport attached, or they want one: `references/passport-schema.md`.
 
-Don't reread a file you've already read in this chat.
+Read them **all in one step** (one command or several reads at once), and don't reread a file already read in
+this chat.
 
 ## Flow
 

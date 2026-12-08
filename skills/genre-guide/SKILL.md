@@ -1,6 +1,6 @@
 ---
 name: genre-guide
-description: "A short guided tour of any music genre: where it came from, key artists, 3 entry tracks from easiest to hardest, and what to listen for. Use when asked what a genre is or where to start."
+description: "A short tour of any music genre: origins, key artists, 3 entry tracks easiest to hardest, what to listen for. Use when asked what a genre is, for a genre tour, or where to start."
 license: MIT
 metadata:
   version: "1.0.0"
@@ -14,7 +14,8 @@ A short, friendly **tour** of a genre, so someone can enjoy it *and* understand 
 checked, and disagreements are named.
 
 **Read only what this chat needs** (paths relative to this skill's folder; `${CLAUDE_SKILL_DIR}` in Claude Code),
-and don't reread files already read in this chat:
+read them **all in one step** (one command or several reads at once), and don't reread files already
+read in this chat:
 - Always: `references/tour-template.md`, `references/recommendation-rules.md`, `references/output-style.md`.
 - Spotify tools present: `references/connector-playbook.md`.
 - A Passport attached, or from earlier in this chat: `references/passport-schema.md`.
@@ -29,7 +30,7 @@ and don't reread files already read in this chat:
    - One you don't recognise: search first. If reliable sources don't exist, say so plainly and suggest the nearest
      real genre. Never invent a history.
 2. **Check the facts** with one or two web searches: origin (place, era, roots) and key artists. When sources
-   disagree on who started it or the first record, say so in one clause with both views.
+   disagree on who started it or the first record, name at least two candidates in one sentence.
 3. **Choose 3 entry tracks, easiest → hardest.** Easiest is the most immediately likeable (with a Passport, a bridge
    from their favorites); middle shows the genre's defining features; hardest is the deep end, still rewarding. Skip
    artists in the Passport's `recommended` and `heard_artists`. Verify all three (rules §2) and mark them.
